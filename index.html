@@ -7,7 +7,9 @@
 <meta name="description" content="César Barrios, desarrollador full-stack en Venezuela: WordPress/WooCommerce, Magento 2, PHP/Laravel, integraciones con SAP y Salesforce, seguridad web y automatización con Python.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" as="style">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
 <style>
 /* Diseño, paleta y comportamiento replicados de williamkennedy.com.br con código propio. */
 @property --angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
@@ -59,7 +61,8 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 /* Borde con brillo que gira */
 .box-linear-animation { border: 1px solid transparent; border-radius: 8px;
   background: linear-gradient(var(--bg-3), var(--bg-3)) padding-box, linear-gradient(var(--angle), var(--bg-3) 90%, var(--p2) 100%) border-box;
-  animation: rotate 12s linear infinite; box-shadow: var(--shadow); }
+  animation: rotate 12s linear infinite; animation-play-state: paused; box-shadow: var(--shadow); }
+.box-linear-animation.spin { animation-play-state: running; }
 @keyframes rotate { to { --angle: 360deg; } }
 
 /* Fondo de números en la parte superior */
@@ -655,7 +658,7 @@ main:focus { outline: none; }
       <div class="hero-card box-linear-animation">
         <div class="hex-wrap">
           <div class="hex-img">
-            <img src="foto-persona.webp" alt="Foto de César Barrios" width="1008" height="908" decoding="async" fetchpriority="high">
+            <img src="foto-persona.webp" srcset="foto-persona-720.webp 720w, foto-persona.webp 1008w" sizes="(max-width: 1199px) 90vw, 548px" alt="Foto de César Barrios" width="1008" height="908" decoding="async" fetchpriority="high">
           </div>
           <div class="hex-badge" aria-hidden="true"><svg aria-hidden="true" focusable="false"><use href="#i-code"/></svg></div>
         </div>
@@ -730,7 +733,7 @@ main:focus { outline: none; }
         <p class="sr" id="projLive" aria-live="polite"></p>
         <div class="proj-track" id="track">
           <div class="slide">
-            <figure class="mock shot"><div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><em>santaritaonline.com</em></div><div class="shot-body"><img src="proyectos/santa-rita.webp" alt="Portada de la tienda Santa Rita Online (captura de 2026)" width="888" height="592" decoding="async"><ol class="flow" aria-label="Flujo: WooCommerce, SAP · SOAP, Merchant Center"><li>WooCommerce</li><li>SAP · SOAP</li><li>Merchant Center</li></ol></div></figure>
+            <figure class="mock shot"><div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><em>santaritaonline.com</em></div><div class="shot-body"><img src="proyectos/santa-rita.webp" srcset="proyectos/santa-rita-640.webp 640w, proyectos/santa-rita.webp 888w" sizes="(max-width: 991px) 86vw, 444px" alt="Portada de la tienda Santa Rita Online (captura de 2026)" width="888" height="592" decoding="async"><ol class="flow" aria-label="Flujo: WooCommerce, SAP · SOAP, Merchant Center"><li>WooCommerce</li><li>SAP · SOAP</li><li>Merchant Center</li></ol></div></figure>
             <div>
               <h3 data-i18n="t43">E-commerce de vinos integrado con SAP</h3>
               <p data-i18n="t51" class="desc">Tienda online de una viña conectada a SAP: pedidos, clientes y stock se sincronizan solos. Sumé cupones para un programa de referidos, landings de campaña y reduje un 99% los errores JavaScript.</p>
@@ -764,7 +767,7 @@ Recibo::<span class="k">pdf</span>(<span class="f">$pagos</span>)-&gt;<span clas
             </div>
           </div>
           <div class="slide">
-            <figure class="mock shot"><div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><em>mgmotor.cl</em></div><div class="shot-body"><img src="proyectos/mg-motor.webp" alt="Portada de MG Motor Chile (captura de 2026)" width="888" height="592" decoding="async"><ol class="flow" aria-label="Flujo: Formulario, Salesforce, Fichas en S3"><li data-i18n="t73">Formulario</li><li>Salesforce</li><li data-i18n="t74">Fichas en S3</li></ol></div></figure>
+            <figure class="mock shot"><div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><em>mgmotor.cl</em></div><div class="shot-body"><img src="proyectos/mg-motor.webp" srcset="proyectos/mg-motor-640.webp 640w, proyectos/mg-motor.webp 888w" sizes="(max-width: 991px) 86vw, 444px" loading="lazy" alt="Portada de MG Motor Chile (captura de 2026)" width="888" height="592" decoding="async"><ol class="flow" aria-label="Flujo: Formulario, Salesforce, Fichas en S3"><li data-i18n="t73">Formulario</li><li>Salesforce</li><li data-i18n="t74">Fichas en S3</li></ol></div></figure>
             <div>
               <h3 data-i18n="t45">Leads y fichas técnicas para una marca automotriz</h3>
               <p data-i18n="t53" class="desc">Formulario de cotización que envía cada lead a Salesforce, gestor de fichas técnicas en PDF y reportes de leads para el equipo comercial. Apoyé el lanzamiento del nuevo sitio en Chile y Argentina.</p>
@@ -778,7 +781,7 @@ Recibo::<span class="k">pdf</span>(<span class="f">$pagos</span>)-&gt;<span clas
             </div>
           </div>
           <div class="slide">
-            <figure class="mock shot"><div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><em>imega.cl</em></div><div class="shot-body"><img src="proyectos/ventus-imega.webp" alt="Portada de Imega, del grupo Ventus (captura de 2026)" width="888" height="592" decoding="async"><ol class="flow" aria-label="Flujo: Formulario, reCAPTCHA · puntaje, Envío o bloqueo"><li data-i18n="t73">Formulario</li><li data-i18n="t75">reCAPTCHA · puntaje</li><li data-i18n="t76">Envío o bloqueo</li></ol></div></figure>
+            <figure class="mock shot"><div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><em>imega.cl</em></div><div class="shot-body"><img src="proyectos/ventus-imega.webp" srcset="proyectos/ventus-imega-640.webp 640w, proyectos/ventus-imega.webp 888w" sizes="(max-width: 991px) 86vw, 444px" loading="lazy" alt="Portada de Imega, del grupo Ventus (captura de 2026)" width="888" height="592" decoding="async"><ol class="flow" aria-label="Flujo: Formulario, reCAPTCHA · puntaje, Envío o bloqueo"><li data-i18n="t73">Formulario</li><li data-i18n="t75">reCAPTCHA · puntaje</li><li data-i18n="t76">Envío o bloqueo</li></ol></div></figure>
             <div>
               <h3 data-i18n="t46">Seguridad web y protección contra bots</h3>
               <p data-i18n="t54" class="desc">Protección de formularios contra bots con reCAPTCHA Enterprise, corrección de 14 vulnerabilidades halladas en una auditoría de seguridad de un portal B2B y recuperación de un sitio tras el hackeo de su servidor.</p>
@@ -792,7 +795,7 @@ Recibo::<span class="k">pdf</span>(<span class="f">$pagos</span>)-&gt;<span clas
             </div>
           </div>
           <div class="slide">
-            <figure class="mock shot"><div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><em>avanxa.com</em></div><div class="shot-body"><img src="proyectos/avanxa.webp" alt="Portada de Avanxa (captura de 2026)" width="888" height="592" decoding="async"><ol class="flow" aria-label="Flujo: WooCommerce, Open edX, Certificado"><li>WooCommerce</li><li>Open edX</li><li data-i18n="t77">Certificado</li></ol></div></figure>
+            <figure class="mock shot"><div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><em>avanxa.com</em></div><div class="shot-body"><img src="proyectos/avanxa.webp" srcset="proyectos/avanxa-640.webp 640w, proyectos/avanxa.webp 888w" sizes="(max-width: 991px) 86vw, 444px" loading="lazy" alt="Portada de Avanxa (captura de 2026)" width="888" height="592" decoding="async"><ol class="flow" aria-label="Flujo: WooCommerce, Open edX, Certificado"><li>WooCommerce</li><li>Open edX</li><li data-i18n="t77">Certificado</li></ol></div></figure>
             <div>
               <h3 data-i18n="t47">Plataforma de cursos en línea</h3>
               <p data-i18n="t55" class="desc">Plataforma de cursos Open edX conectada a una tienda WooCommerce: al comprar un curso, el alumno queda inscrito automáticamente. Además, diplomas y certificados, cupones por institución y encuestas por curso.</p>
@@ -1199,6 +1202,14 @@ Recibo::<span class="k">pdf</span>(<span class="f">$pagos</span>)-&gt;<span clas
   langBtn.querySelectorAll('button').forEach(s => s.addEventListener('click', () => { if (s.dataset.l !== lang) setLang(s.dataset.l); }));
   const qLang = new URLSearchParams(location.search).get('lang');
   setLang(qLang === 'en' ? 'en' : 'es');
+
+  // Borde que gira: solo se anima cuando la caja está a la vista y después de la carga,
+  // para no competir con el primer pintado ni repintar cajas que no se ven
+  const startSpin = () => {
+    const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('spin', e.isIntersecting)));
+    document.querySelectorAll('.box-linear-animation').forEach(b => io.observe(b));
+  };
+  if (document.readyState === 'complete') startSpin(); else addEventListener('load', startSpin, { once: true });
 </script>
 </body>
 </html>
