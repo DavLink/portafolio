@@ -39,3 +39,7 @@ desktop.ini
 # Archivos locales que index.html no usa
 foto.webp
 paleta-tim.html
+
+# Reportes de Lighthouse
+lh-*.html
+lh-*.json
