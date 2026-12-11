@@ -556,6 +556,28 @@ main:focus { outline: none; }
   .header, .header .container, .navbar { transition: none; }
   .tech + .tech::before { animation: none; }
 }
+
+/* Rendimiento: el navegador no calcula ni dibuja las secciones de abajo hasta que se acercan a la pantalla.
+   Las alturas reservadas son las medidas reales; con "auto" se recuerda la altura real una vez dibujada. */
+#servicios, #proyectos, #curriculum, #contacto, .footer { content-visibility: auto; }
+#servicios { contain-intrinsic-size: auto 1050px; }
+#proyectos { contain-intrinsic-size: auto 900px; }
+#curriculum { contain-intrinsic-size: auto 2090px; }
+#contacto { contain-intrinsic-size: auto 580px; }
+.footer { contain-intrinsic-size: auto 290px; }
+@media (max-width: 1199px) {
+  #servicios { contain-intrinsic-size: auto 1170px; }
+  #proyectos { contain-intrinsic-size: auto 1290px; }
+  #curriculum { contain-intrinsic-size: auto 3140px; }
+  #contacto { contain-intrinsic-size: auto 930px; }
+}
+@media (max-width: 767.98px) {
+  #servicios { contain-intrinsic-size: auto 1110px; }
+  #proyectos { contain-intrinsic-size: auto 910px; }
+  #curriculum { contain-intrinsic-size: auto 3680px; }
+  #contacto { contain-intrinsic-size: auto 1080px; }
+  .footer { contain-intrinsic-size: auto 270px; }
+}
 </style>
 </head>
 <body>
