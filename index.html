@@ -223,10 +223,14 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .proj-box:focus-visible { outline: 2px solid var(--p2); outline-offset: -2px; }
 .proj-track { display: flex; gap: var(--gap); transition: transform .6s cubic-bezier(.22,1,.36,1); }
 .slide { flex: 0 0 var(--w); display: grid; grid-template-columns: 444px 1fr; align-content: start; gap: 40px; padding: 32px;
-  background: var(--bg-3); border: 1px solid var(--border); border-radius: 12px;
-  transition: opacity .5s ease, transform .5s cubic-bezier(.22,1,.36,1), transform-origin .5s cubic-bezier(.22,1,.36,1), border-color .3s; }
-.slide:not(.is-active) { opacity: .45; transform: scale(.92); cursor: pointer; }
-.slide:not(.is-active):hover { opacity: .7; }
+  background: var(--bg-1); border: 1px solid var(--field-border); border-radius: 12px;
+  transition: transform .5s cubic-bezier(.22,1,.36,1), transform-origin .5s cubic-bezier(.22,1,.36,1), border-color .3s; }
+/* Las vecinas se atenúan por dentro, pero conservan el borde y el fondo para que se vea dónde empiezan y terminan */
+.slide > * { transition: opacity .5s ease; }
+.slide:not(.is-active) { transform: scale(.92); cursor: pointer; }
+.slide:not(.is-active) > * { opacity: .4; }
+.slide:not(.is-active):hover > * { opacity: .7; }
+.proj-track.no-anim .slide > * { transition: none; }
 /* Las vecinas se achican hacia la activa, así asoman más por los lados */
 .slide.is-prev { transform-origin: right center; }
 .slide.is-next { transform-origin: left center; }
@@ -575,7 +579,7 @@ main:focus { outline: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .box-linear-animation, .hero-greeting, .flicker, .ticker-track, .heading-like, .img-custom-anim-top.in { animation: none !important; opacity: 1; }
-  .proj-track, .slide { transition: none; }
+  .proj-track, .slide, .slide > * { transition: none; }
   .header, .header .container, .navbar { transition: none; }
   .tech + .tech::before { animation: none; }
   .field label { transition: none; }
@@ -1068,7 +1072,7 @@ Recibo::<span class="k">pdf</span>(<span class="f">$pagos</span>)-&gt;<span clas
     all.forEach((s, i) => { const on = i === pos; s.classList.toggle('is-active', on); s.classList.toggle('is-prev', i === pos - 1); s.classList.toggle('is-next', i === pos + 1); if (!s.classList.contains('clone')) s.setAttribute('aria-hidden', String(!on)); });
     const r = (pos - 1 + slides) % slides; dots.forEach((d, i) => d.setAttribute('aria-current', String(i === r)));
     countEl.innerHTML = `<b>${String(r + 1).padStart(2, '0')}</b> / ${String(slides).padStart(2, '0')}`;
-    if (!animate) { all.forEach(s => s.style.transition = 'none'); track.offsetHeight; track.style.transition = ''; all.forEach(s => s.style.transition = ''); }
+    if (!animate) { all.forEach(s => s.style.transition = 'none'); track.classList.add('no-anim'); track.offsetHeight; track.style.transition = ''; all.forEach(s => s.style.transition = ''); track.classList.remove('no-anim'); }
   }
   function go(p) { if (busy) return; pos = p; busy = !reduced; place(true); if (reduced) settle();
     const r = (pos - 1 + slides) % slides; liveEl.textContent = projLabel(r); }
