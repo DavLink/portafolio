@@ -1,3 +1,3 @@
 # Portafolio
 
-Portafolio personal de César David Barrios: proyectos, experimentos y trabajos destacados.
+Mi portafolio personal: proyectos, experimentos y trabajos destacados. Y otras cosas.
