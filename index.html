@@ -130,7 +130,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .hero-card { min-height: 578px; display: grid; grid-template-columns: 548px 1fr; align-items: center; padding: 60px 40px 60px 22px; }
 .hex-wrap { position: relative; width: 504px; height: 454px; }
 .hex-img { width: 100%; height: 100%; clip-path: url(#hexClip); display: grid; place-items: center; overflow: hidden; position: relative;
-  /* Fondo y brillo de la foto, editables: la imagen es solo la persona con transparencia */
+  /* Fondo y brillo de la foto, editables: el fondo se ve si la imagen tiene transparencia; el brillo también tiñe la foto */
   --photo-bg-in: #709286;   /* centro del fondo */
   --photo-bg-out: #24322e;  /* borde del fondo (viñeta) */
   --photo-glow: #a8ff53;    /* brillo del color primario, detrás y encima de la foto */
@@ -643,7 +643,7 @@ main:focus { outline: none; }
       <div class="hero-card box-linear-animation">
         <div class="hex-wrap">
           <div class="hex-img">
-            <img src="foto-persona.webp" srcset="foto-persona-720.webp 720w, foto-persona.webp 1008w" sizes="(max-width: 1199px) 90vw, 548px" alt="Foto de César Barrios" width="1008" height="908" decoding="async" fetchpriority="high">
+            <img src="foto-confondo.webp" srcset="foto-confondo-720.webp 720w, foto-confondo.webp 864w" sizes="(max-width: 1199px) 90vw, 548px" alt="Foto de César Barrios" width="864" height="778" decoding="async" fetchpriority="high">
           </div>
           <div class="hex-badge" aria-hidden="true"><svg aria-hidden="true" focusable="false"><use href="icons.svg#i-code"/></svg></div>
         </div>
