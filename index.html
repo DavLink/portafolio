@@ -23,7 +23,7 @@
   --code: #f778ba;        /* etiquetas <span> <p> */
   --arrow-bg: #c0dcbc;
   --nav: #272730; --nav-btn: #32323a; --nav-link: rgba(255,255,255,.5);
-  --linear-1: linear-gradient(90deg, #6d4df2 0%, #8c71ff 100%);
+  --linear-1: linear-gradient(90deg, #5a3ad6 0%, #6e4ef2 100%); /* texto blanco encima: al menos 4.5:1 en todo el degradado */
   --linear-3: linear-gradient(-180deg, #5e5e63 0%, transparent 100%);
   --col-border: linear-gradient(180deg, #5e5e63 0%, rgba(94,94,99,0) 100%);
   --grid: rgba(255,255,255,.045);
@@ -191,7 +191,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 /* ===== Servicios ===== */
 .section { padding-top: 16px; }
 .services { padding: 44px 44px 48px; }
-.eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--p2); }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--p2-text); }
 .eyebrow::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--p2); }
 .services .head { text-align: center; }
 .h2 { color: var(--n0); font-size: 35px; line-height: 42px; font-weight: 700; }
@@ -204,7 +204,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .svc p span { color: var(--hl); }
 .after { text-align: center; color: var(--n300); font-weight: 500; margin-top: 36px; }
 .after .w { color: var(--n0); }
-.after a { color: var(--p2); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.after a { color: var(--p2-text); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 
 /* ===== Proyectos ===== */
 .projects { padding: 60px 66px 66px; }
@@ -263,7 +263,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .mock-bar em { margin-left: 8px; font: 11px "DM Mono", monospace; color: var(--n300); font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mock pre { padding: 18px 20px; font: 12px/1.75 "DM Mono", monospace; color: var(--n200); white-space: pre-wrap; overflow-wrap: anywhere; }
 .mock .k { color: var(--p2); } .mock .s { color: #f778ba; } .mock .c { color: var(--n400); } .mock .f { color: var(--n0); }
-[data-theme="light"] .mock .s { color: #be6895; }
+[data-theme="light"] .mock .s { color: #a8457a; }
 
 /* Diagramas con logos de las tecnologías */
 .tech-flow { display: flex; align-items: flex-start; justify-content: center; margin: 0; padding: 0; list-style: none; width: 100%; }
@@ -297,7 +297,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .shot-body.diagram { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 20px;
   background-image: linear-gradient(var(--grid-strong) 1px, transparent 1px), linear-gradient(90deg, var(--grid-strong) 1px, transparent 1px); background-size: 20px 20px; }
 .shot-body.diagram figcaption { font: 11px "DM Mono", monospace; color: var(--n300); text-align: center; }
-.slide h3 { color: var(--p2); font-size: 29px; line-height: 34.8px; font-weight: 700; }
+.slide h3 { color: var(--p2-text); font-size: 29px; line-height: 34.8px; font-weight: 700; }
 .slide .desc { color: var(--n250); font-weight: 500; margin-top: 15px; }
 .info-list { margin-top: 30px; }
 .info-list li { display: flex; justify-content: space-between; gap: 20px; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--border); }
@@ -341,13 +341,13 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .items { margin-top: 32px; display: grid; gap: 32px; }
 .item { padding: 16px 24px 24px; border: 1px solid transparent; border-radius: 16px;
   background: linear-gradient(var(--bg-1), var(--bg-1)) padding-box, linear-gradient(-180deg, #6e4ef2 0%, transparent 100%) border-box; }
-.item .date { color: var(--p1); font-weight: 800; }
+.item .date { color: var(--p1-text); font-weight: 800; }
 .item h4 { color: var(--n0); font-size: 24px; line-height: 28.8px; font-weight: 700; margin-top: 6px; }
 .item p, .item li { color: var(--n300); font-weight: 500; }
 .item p { margin-top: 16px; }
 .item ul { margin-top: 16px; display: grid; gap: 8px; }
 .item .stack { margin-top: 24px; color: #f778ba; font-weight: 500; }
-[data-theme="light"] .item .stack { color: #be6895; }
+[data-theme="light"] .item .stack, [data-theme="light"] .item a { color: #a8457a; }
 .item a { color: #f778ba; }
 .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .pills span { padding: 4px 12px; border-radius: 20px; border: 1px solid var(--border); color: var(--n250); font-size: 14px; background: var(--bg-3); }
@@ -382,6 +382,11 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .skip { position: fixed; top: 10px; left: 10px; z-index: 200; padding: 10px 16px; border-radius: 8px; background: var(--p2); color: #1f1f24; font-weight: 700; transform: translateY(-160%); transition: transform .2s; }
 .skip:focus { transform: none; }
 main:focus { outline: none; }
+/* Colores de marca para texto pequeño: al menos 4.5:1 sobre el fondo en cada tema (el verde claro y el morado de marca no llegan) */
+:root, [data-theme="dark"] { --p1-text: #9c86ff; --p2-text: var(--p2); }
+[data-theme="light"] { --p1-text: var(--p1); --p2-text: #3f7a12; }
+[data-palette="alt"] { --p1-text: #6fa0f2; --p2-text: var(--p2); }
+[data-theme="light"][data-palette="alt"] { --p1-text: var(--p1); --p2-text: var(--p2); }
 /* Colores del formulario: borde con contraste de al menos 3:1 y errores de al menos 4.5:1 en cada tema */
 :root, [data-theme="dark"] { --field-border: #75757c; --field-focus: var(--p2); --err: #ff8a8a; }
 [data-theme="light"] { --field-border: #858a84; --field-focus: #4f8f1f; --err: #c62828; }
@@ -434,7 +439,7 @@ main:focus { outline: none; }
   --n0: #f6f1f8; --n100: #ebe3ee; --n200: #ddd2e2; --n250: #c3b6cc; --n300: #a499b3; --n400: #8a7f9c; --muted: #a499b3; --n500: #6c6380; --n600: #534b62;
   --p1: #226ce0; --p2: #8fb3f5; --hl: #d0bcd5; --code: #d0bcd5; --arrow-bg: #d0bcd5;
   --nav: #241f30; --nav-btn: #2e283b; --nav-link: rgba(246,241,248,.55);
-  --linear-1: linear-gradient(90deg, #226ce0 0%, #4f8cf0 100%);
+  --linear-1: linear-gradient(90deg, #1a55b3 0%, #226ce0 100%);
   --linear-3: linear-gradient(-180deg, #534b62 0%, transparent 100%);
   --col-border: linear-gradient(180deg, #534b62 0%, rgba(83,75,98,0) 100%);
   --grid: rgba(208,188,213,.05); --grid-strong: rgba(208,188,213,.07);
