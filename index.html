@@ -242,13 +242,14 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .proj-pager { display: flex; align-items: center; gap: 16px; min-width: 0; }
 .proj-count { font: 500 13px "DM Mono", monospace; color: var(--n300); letter-spacing: .06em; white-space: nowrap; }
 .proj-count b { color: var(--n0); font-weight: 500; }
-.proj-dots { display: flex; align-items: center; gap: 6px; }
-.proj-dots button { position: relative; width: 26px; height: 20px; padding: 0; background: none; transition: width .45s cubic-bezier(.22,1,.36,1); }
-.proj-dots button::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; transform: translateY(-50%); border-radius: 3px;
-  background: var(--n600); transition: background .3s, box-shadow .3s, height .3s; }
-.proj-dots button:hover::before { background: var(--n400); }
+/* Cada botón ocupa la barra más el espacio hasta la siguiente, con 44 px de alto: la zona táctil no tiene huecos */
+.proj-dots { display: flex; align-items: center; gap: 0; }
+.proj-dots button { position: relative; width: 32px; height: 44px; padding: 0; background: none; transition: width .45s cubic-bezier(.22,1,.36,1); }
+.proj-dots button::before { content: ""; position: absolute; left: 3px; right: 3px; top: 50%; height: 3px; transform: translateY(-50%); border-radius: 3px;
+  background: var(--n400); transition: background .3s, box-shadow .3s, height .3s; }
+.proj-dots button:hover::before { background: var(--n200); }
 .proj-dots button:focus-visible { outline: 2px solid var(--p2); outline-offset: 2px; border-radius: 4px; }
-.proj-dots button[aria-current="true"] { width: 56px; }
+.proj-dots button[aria-current="true"] { width: 62px; }
 .proj-dots button[aria-current="true"]::before { height: 4px; background: var(--p2); box-shadow: 0 0 12px color-mix(in srgb, var(--p2) 55%, transparent); }
 .mock { height: 295px; border-radius: 8px; background: #16161a; border: 1px solid var(--border); overflow: hidden; }
 [data-theme="light"] .mock { background: #f6f4fd; }
@@ -547,10 +548,11 @@ main:focus { outline: none; }
   /* Diapositiva compacta en móvil */
   .slide { padding: 14px; gap: 14px; }
   .shot-body { padding-bottom: 56.25%; }
-  .shot-body.diagram { padding: 18px 10px; gap: 12px; }
+  /* El código y los diagramas usan la misma proporción 16:9 que las capturas, para que ninguna tarjeta quede más alta */
+  .shot-body.diagram { padding: 8px 10px; gap: 8px; aspect-ratio: 16 / 9; overflow: hidden; }
   .shot-body.diagram figcaption { font-size: 10px; }
-  .mock pre { padding: 12px 14px; font-size: 10.5px; line-height: 1.6; }
-  .mock:not(.shot) { min-height: 0; }
+  .mock:not(.shot) { min-height: 0; display: flex; flex-direction: column; }
+  .mock:not(.shot) pre { flex: none; aspect-ratio: 16 / 9; overflow: hidden; white-space: pre; overflow-wrap: normal; padding: 10px 12px; font-size: 9.5px; line-height: 1.5; }
   .slide h3 { font-size: 20px; line-height: 25px; }
   .slide .desc { font-size: 14.5px; line-height: 1.45; margin-top: 8px; }
   .info-list { margin-top: 12px; font-size: 13.5px; line-height: 1.35; }
@@ -561,10 +563,10 @@ main:focus { outline: none; }
   .info-list li:last-child { margin-bottom: 0; }
   .proj-nav { gap: 8px; margin-top: 14px; padding: 0; }
   .proj-pager { min-width: 0; } .proj-count { flex: none; }
-  .proj-dots { min-width: 0; } .proj-dots button { min-width: 4px; } .proj-dots button[aria-current="true"] { min-width: 14px; }
-  .proj-dots { gap: 3px; } .proj-dots button { width: 10px; } .proj-dots button[aria-current="true"] { width: 22px; }
-  .proj-box { --w: 100%; --gap: 16px; } /* sin vistas previas: tarjeta a todo el ancho */
-  .proj-dots { gap: 4px; } .proj-dots button { width: 12px; } .proj-dots button[aria-current="true"] { width: 26px; }
+  .proj-dots { min-width: 0; } .proj-dots button { min-width: 8px; } .proj-dots button[aria-current="true"] { min-width: 18px; }
+  .proj-box { --w: 82%; --gap: 8px; } /* las tarjetas vecinas asoman por los lados para que se note que hay más proyectos */
+  .proj-dots button { width: 16px; } .proj-dots button[aria-current="true"] { width: 30px; }
+  .proj-dots button::before { left: 2px; right: 2px; }
   .proj-pager { gap: 10px; } .proj-count { font-size: 12px; }
   .proj-ctl button { height: 42px; }
   .proj-ctl svg { height: 30px; }
@@ -595,7 +597,7 @@ main:focus { outline: none; }
 }
 @media (max-width: 767.98px) {
   #servicios { contain-intrinsic-size: auto 1110px; }
-  #proyectos { contain-intrinsic-size: auto 910px; }
+  #proyectos { contain-intrinsic-size: auto 980px; }
   #curriculum { contain-intrinsic-size: auto 3680px; }
   #contacto { contain-intrinsic-size: auto 1080px; }
   .footer { contain-intrinsic-size: auto 270px; }
