@@ -33,10 +33,11 @@
   color-scheme: dark;
 }
 [data-theme="light"] {
-  --bg: #ffffff; --bg-1: #ffffff; --bg-3: #ffffff; --bg-6: #f6f4fd;
+  /* Tres capas por tono: página verdosa muy suave, secciones blancas y tarjetas internas con un tinte leve */
+  --bg: #f3f6f0; --bg-1: #f6f8f3; --bg-3: #ffffff; --bg-6: #f6f4fd;
   --border: #c0dcbc; --tile: #f8f8f8;
   --n0: #1f1f24; --n100: #272730; --n200: #565662; --n250: #565662; --n300: #5e5e65; --n400: #6d6d72; --muted: #4e4e54; --n500: #858587; --n600: #969698;
-  --p1: #6e4ef2; --p2: #62a92b; --hl: #1f1f24; --code: #1f1f24;
+  --p1: #6e4ef2; --p2: #62a92b; --hl: #a8457a; --code: #a8457a; /* el rosa del tema oscuro, más oscuro para leerse sobre claro */
   --arrow-bg: #c0dcbc;
   --nav: #333a32; --nav-btn: #3d443c; --nav-link: rgba(255,255,255,.62);
   --linear-3: linear-gradient(-180deg, #dfdfea 0%, rgba(223,223,234,.31) 31%, rgba(223,223,234,0) 100%);
@@ -336,6 +337,9 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .col { padding: 40px; border: 2px solid transparent; border-radius: 16px; background: linear-gradient(var(--bg-1), var(--bg-1)) padding-box, var(--col-border) border-box; box-shadow: var(--shadow); }
 .col-title { display: flex; align-items: flex-end; gap: 10px; color: var(--n0); font-size: 35px; line-height: 42px; font-weight: 600; padding-bottom: 8px; position: relative; border-bottom: 3px solid var(--n600); }
 [data-theme="light"] .col-title { border-bottom-color: #e8e8e8; }
+/* Tema claro: las columnas de Experiencia van en blanco sobre la página verdosa, y sus tarjetas con el tinte leve */
+[data-theme="light"] .col { background: linear-gradient(#fff, #fff) padding-box, var(--col-border) border-box; }
+[data-theme="light"] .svc { background: var(--bg-1); }
 .col-title::after { content: ""; position: absolute; left: 0; bottom: -3px; width: 50px; height: 3px; background: var(--p1); }
 .col-title svg { width: 44px; height: 44px; color: var(--p1); }
 .items { margin-top: 32px; display: grid; gap: 32px; }
@@ -386,7 +390,7 @@ main:focus { outline: none; }
 :root, [data-theme="dark"] { --p1-text: #9c86ff; --p2-text: var(--p2); }
 [data-theme="light"] { --p1-text: var(--p1); --p2-text: #3f7a12; }
 [data-palette="alt"] { --p1-text: #6fa0f2; --p2-text: var(--p2); }
-[data-theme="light"][data-palette="alt"] { --p1-text: var(--p1); --p2-text: #1a55b3; }
+[data-theme="light"][data-palette="alt"] { --p1-text: #1a55b3; --p2-text: #1a55b3; }
 /* Colores del formulario: borde con contraste de al menos 3:1 y errores de al menos 4.5:1 en cada tema */
 :root, [data-theme="dark"] { --field-border: #75757c; --field-focus: var(--p2); --err: #ff8a8a; }
 [data-theme="light"] { --field-border: #858a84; --field-focus: #4f8f1f; --err: #c62828; }
@@ -478,10 +482,11 @@ main:focus { outline: none; }
   --grid: rgba(208,188,213,.05); --grid-strong: rgba(208,188,213,.07);
 }
 [data-theme="light"][data-palette="alt"] {
-  --bg: #ffffff; --bg-1: #ffffff; --bg-3: #ffffff; --bg-6: #f5f0f7;
+  /* Mismas tres capas que el tema claro, con el lila de la paleta: página lila muy suave, secciones blancas y tarjetas con un tinte leve */
+  --bg: #f4f1f7; --bg-1: #f8f6fa; --bg-3: #ffffff; --bg-6: #f5f0f7;
   --border: #d0bcd5; --tile: #f8f5fa;
   --n0: #1b1725; --n100: #241f30; --n200: #534b62; --n250: #534b62; --n300: #5d5470; --n400: #6c6380; --muted: #534b62; --n500: #8a7f9c; --n600: #a499b3;
-  --p1: #226ce0; --p2: #226ce0; --hl: #1b1725; --code: #1b1725; --arrow-bg: #d0bcd5;
+  --p1: #226ce0; --p2: #226ce0; --hl: #9b3fa8; --code: #9b3fa8; --arrow-bg: #d0bcd5; /* palabras clave en un magenta lila que se distingue del texto gris */
   --nav: #2a2438; --nav-btn: #352e45; --nav-link: rgba(255,255,255,.62);
   --linear-3: linear-gradient(-180deg, #e6dcea 0%, rgba(230,220,234,.31) 31%, rgba(230,220,234,0) 100%);
   --col-border: linear-gradient(180deg, #d0bcd5 0%, rgba(208,188,213,0) 100%);
@@ -498,7 +503,7 @@ main:focus { outline: none; }
 [data-theme="light"][data-palette="alt"] .navbar { border-color: #2a2438; }
 [data-theme="light"][data-palette="alt"] .navbar .brand svg { color: #8fb3f5; }
 [data-theme="light"][data-palette="alt"] .hero h1 .green { color: #226ce0; }
-[data-theme="light"][data-palette="alt"] .mock .s, [data-theme="light"][data-palette="alt"] .item .stack, [data-theme="light"][data-palette="alt"] .item a, [data-theme="light"][data-palette="alt"] .info-list li.title { color: #7b5487; }
+[data-theme="light"][data-palette="alt"] .mock .s, [data-theme="light"][data-palette="alt"] .item .stack, [data-theme="light"][data-palette="alt"] .item a, [data-theme="light"][data-palette="alt"] .info-list li.title { color: #9b3fa8; }
 [data-theme="light"][data-palette="alt"] .proj-ctl button, [data-theme="light"][data-palette="alt"] .tool-label, [data-theme="light"][data-palette="alt"] .contact h2 { color: #1a55b3; }
 [data-theme="light"][data-palette="alt"] .footer .brand span { background: linear-gradient(-90deg, rgba(27,23,37,.45) 0%, #1b1725 100%); -webkit-background-clip: text; background-clip: text; }
 /* Paleta: colores de texto del tema activo, en un bloque centrado */
