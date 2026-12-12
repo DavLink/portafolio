@@ -409,6 +409,28 @@ main:focus { outline: none; }
 .field-error { display: flex; gap: 6px; margin-top: 6px; color: var(--err); font-size: 14px; line-height: 20px; }
 .field-error[hidden] { display: none; }
 .field-error::before { content: "!"; flex: none; width: 16px; height: 16px; margin-top: 2px; border-radius: 50%; background: var(--err); color: var(--bg-3); font: 700 11px/16px sans-serif; text-align: center; }
+/* Teléfono con selector de país (intl-tel-input, se carga al acercarse al formulario).
+   El desplegable y la lista a pantalla completa del celular se insertan en <body>: así no los recorta la sección
+   (content-visibility recorta lo que sobresale) y quedan por encima del encabezado fijo. */
+:root { --iti-border-color: var(--field-border); --iti-icon-color: var(--n200); --iti-hover-color: var(--bg-6); --iti-country-selector-bg: var(--bg-3); }
+.field .iti { display: block; width: 100%; }
+.field-tel.has-iti label { transform: translateY(-11px) scale(.8125); color: var(--n300); }
+/* El código del país se alinea con el número escrito, que va más abajo para dejar lugar a la etiqueta */
+.field-tel .iti__selected-country { padding-top: 12px; border-radius: 8px 0 0 8px; }
+.field-tel .iti__selected-country:focus-visible { outline: 2px solid var(--field-focus); outline-offset: -2px; }
+.iti__selected-dial-code { color: var(--n0); font: 16px/24px "Urbanist", sans-serif; }
+.iti--detached-country-selector { z-index: 300; }
+.iti__dropdown-content { background: var(--bg-3); color: var(--n0); border: 1px solid var(--field-border); border-radius: 8px; box-shadow: 0 12px 30px rgba(0,0,0,.35); overflow: hidden; }
+.iti__search-input { height: 44px; padding: 0 12px 0 38px; background: var(--bg-1); color: var(--n0); border: 0; border-bottom: 1px solid var(--field-border); border-radius: 0; font: 16px/24px "Urbanist", sans-serif; }
+.iti__search-input:focus { outline: none; border-bottom-color: var(--field-focus); }
+.iti__search-input::placeholder { color: var(--n300); }
+.iti__country-list { background: var(--bg-3); }
+.iti__country { color: var(--n0); font: 15px/1.4 "Urbanist", sans-serif; }
+.iti__country-name { color: var(--n0); }
+.iti__dial-code { color: var(--n300); }
+.iti__country.iti__highlight { background: var(--bg-6); }
+.iti--fullscreen-popup.iti--detached-country-selector { background: rgba(0,0,0,.7); }
+.iti--fullscreen-popup .iti__dropdown-content { max-height: 100%; }
 .form-status { margin-top: 8px; color: var(--n200); font-size: 15px; line-height: 22px; }
 .form-status:empty { display: none; }
 .send { display: inline-flex; align-items: center; gap: 14px; padding: 17px 24px; border-radius: 6px; color: var(--n100); font-weight: 700; line-height: 24px; margin-top: 30px; transition: color .2s; }
@@ -956,7 +978,7 @@ Recibo::<span class="k">pdf</span>(<span class="f">$pagos</span>)-&gt;<span clas
         <h2 data-i18n="t122">Contáctame</h2>
         <form class="form" id="form" novalidate>
           <div class="field"><input id="f-name" name="name" placeholder=" " required autocomplete="name" enterkeyhint="next" aria-describedby="f-name-err"><label data-i18n="t123" for="f-name">Tu nombre</label><p class="field-error" id="f-name-err" hidden></p></div>
-          <div class="field"><input id="f-phone" name="phone" type="tel" placeholder=" " autocomplete="tel" enterkeyhint="next"><label data-i18n="t124" for="f-phone">Teléfono o WhatsApp (opcional)</label></div>
+          <div class="field field-tel"><input id="f-phone" name="phone" type="tel" placeholder=" " autocomplete="tel" enterkeyhint="next" aria-describedby="f-phone-err"><label data-i18n="t124" for="f-phone">Teléfono o WhatsApp (opcional)</label><p class="field-error" id="f-phone-err" hidden></p></div>
           <div class="field"><input id="f-email" name="email" type="email" placeholder=" " required autocomplete="email" enterkeyhint="next" aria-describedby="f-email-err"><label data-i18n="t125" for="f-email">Correo</label><p class="field-error" id="f-email-err" hidden></p></div>
           <div class="field"><input id="f-subject" name="subject" placeholder=" " enterkeyhint="next"><label data-i18n="t126" for="f-subject">Asunto (opcional)</label></div>
           <div class="field full"><textarea id="f-msg" name="message" placeholder=" " required aria-describedby="f-msg-err"></textarea><label data-i18n="t127" for="f-msg">Mensaje</label><p class="field-error" id="f-msg-err" hidden></p></div>
@@ -1188,11 +1210,61 @@ Recibo::<span class="k">pdf</span>(<span class="f">$pagos</span>)-&gt;<span clas
   const WEB3FORMS_KEY = '6fb639a1-3fe9-498f-9e8e-29060d04fcce';
   const form = document.getElementById('form'), formStatus = document.getElementById('form-status');
   const sendBtn = form.querySelector('.send'), sendES = sendBtn.innerHTML;
+  // Selector de país del teléfono: se carga cuando el formulario se acerca a la pantalla.
+  // El país por defecto sale de la IP (servicio de Cloudflare); si falla, del idioma del navegador.
+  const ITI = 'https://cdn.jsdelivr.net/npm/intl-tel-input@29.5.13/dist/';
+  const phoneEl = document.getElementById('f-phone'), phoneField = phoneEl.closest('.field'), phoneLabel = phoneField.querySelector('label');
+  let iti = null, itiLoading = null, visitorCountry = null;
+  const okIso = c => /^[a-z]{2}$/.test(c) && !['xx', 't1'].includes(c);
+  async function lookupCountry() {
+    if (visitorCountry) return visitorCountry;
+    try {
+      const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 3000);
+      const txt = await (await fetch('https://www.cloudflare.com/cdn-cgi/trace', { signal: ctrl.signal })).text(); clearTimeout(timer);
+      const loc = (/^loc=(\w+)/m.exec(txt) || [])[1]?.toLowerCase();
+      if (okIso(loc)) return visitorCountry = loc;
+    } catch (_) {}
+    for (const l of navigator.languages || [navigator.language]) { const r = (l.split('-')[1] || '').toLowerCase(); if (okIso(r)) return visitorCountry = r; }
+    return visitorCountry = 'us';
+  }
+  const placePhoneLabel = () => requestAnimationFrame(() => { phoneLabel.style.left = (parseFloat(getComputedStyle(phoneEl).paddingLeft) + 1) + 'px'; });
+  async function initPhone(country) {
+    const es = lang === 'es' ? (await import(ITI + 'js/locale/es.js')).default : undefined;
+    iti = window.intlTelInput(phoneEl, {
+      separateDialCode: true, strictMode: true, countrySearch: true, countryNameLocale: lang,
+      dropdownParent: document.body, fullscreenParent: document.body,
+      // En pantallas angostas la lista se abre a pantalla completa, con buscador y botón de cerrar
+      countrySelectorMode: matchMedia('(max-width: 767.98px)').matches ? 'FULLSCREEN' : 'DROPDOWN',
+      ...(es ? { uiTranslations: es } : {}),
+      ...(country ? { initialCountry: country } : { initialCountryLookup: lookupCountry }),
+      loadUtils: () => import(ITI + 'js/utils.js')
+    });
+    phoneField.classList.add('has-iti'); placePhoneLabel();
+  }
+  function loadPhone() {
+    if (itiLoading) return itiLoading;
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = ITI + 'css/intlTelInput.min.css'; document.head.append(css);
+    itiLoading = new Promise((ok, fail) => { const s = document.createElement('script'); s.src = ITI + 'js/intlTelInput.min.js'; s.onload = ok; s.onerror = fail; document.head.append(s); })
+      .then(() => initPhone()).catch(() => {}); // si el CDN falla, queda un campo de texto normal
+    return itiLoading;
+  }
+  phoneEl.addEventListener('countrychange', () => { placePhoneLabel(); if (phoneEl.hasAttribute('aria-invalid')) checkField(phoneEl); });
+  phoneEl.addEventListener('focus', loadPhone, { once: true });
+  new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); loadPhone(); } }, { rootMargin: '800px 0px' }).observe(form);
+  // Al cambiar de idioma se vuelve a crear el selector para traducir los nombres de los países, sin perder el número ni el país
+  async function relangPhone() {
+    if (!iti) return;
+    const country = iti.getSelectedCountry()?.iso2, num = iti.getNumber();
+    iti.destroy(); iti = null; await initPhone(country); if (num) iti.setNumber(num);
+  }
   const fieldMsg = {
     name: el => el.value.trim() ? '' : t('Escribe tu nombre', 'Enter your name'),
     email: el => !el.value.trim() ? t('Escribe tu correo', 'Enter your email')
       : el.validity.typeMismatch ? t('Escribe un correo válido, como nombre@empresa.com', 'Enter a valid email, like name@company.com') : '',
-    message: el => el.value.trim() ? '' : t('Escribe tu mensaje', 'Enter your message')
+    message: el => el.value.trim() ? '' : t('Escribe tu mensaje', 'Enter your message'),
+    // Opcional: solo se valida si se escribió algo y ya cargó el validador de números
+    phone: el => !el.value.trim() || !iti || iti.isValidNumber() !== false ? ''
+      : t(`Escribe un teléfono válido de ${iti.getSelectedCountry()?.name || 'ese país'}`, `Enter a valid ${iti.getSelectedCountry()?.name || ''} phone number`)
   };
   const checkedFields = [...form.elements].filter(el => fieldMsg[el.name]);
   function checkField(el) {
@@ -1226,6 +1298,7 @@ Recibo::<span class="k">pdf</span>(<span class="f">$pagos</span>)-&gt;<span clas
   const setSending = on => { sendBtn.disabled = on; on ? sendBtn.setAttribute('aria-busy', 'true') : sendBtn.removeAttribute('aria-busy');
     sendBtn.innerHTML = on ? t('Enviando…', 'Sending…') : (lang === 'en' ? EN.t128 : sendES); };
   function refreshFormText() {
+    relangPhone();
     checkedFields.forEach(el => { if (el.hasAttribute('aria-invalid')) checkField(el); });
     renderStatus();
     if (sendBtn.disabled) sendBtn.innerHTML = t('Enviando…', 'Sending…');
@@ -1236,6 +1309,7 @@ Recibo::<span class="k">pdf</span>(<span class="f">$pagos</span>)-&gt;<span clas
     const invalid = checkedFields.filter(el => !checkField(el));
     if (invalid.length) { setStatus(null); invalid[0].focus(); return; }
     const d = Object.fromEntries(new FormData(form));
+    if (iti && d.phone.trim()) d.phone = iti.getNumber(window.intlTelInput.NUMBER_FORMAT.INTERNATIONAL) || d.phone;
     lastData = d; lastEmail = d.email.trim();
     if (form.elements.botcheck.checked) { form.reset(); setStatus('ok'); return; } // bot: se descarta sin avisarle
     if (!WEB3FORMS_KEY) { location.href = mailtoHref(d); setStatus('mailto'); return; }
