@@ -414,6 +414,8 @@ main:focus { outline: none; }
 .send { display: inline-flex; align-items: center; gap: 14px; padding: 17px 24px; border-radius: 6px; color: var(--n100); font-weight: 700; line-height: 24px; margin-top: 30px; transition: color .2s; }
 .send:hover { color: var(--p2); }
 .send svg { width: 18px; height: 18px; }
+.send:disabled { cursor: progress; }
+.form-status a { color: var(--p2-text); text-decoration: underline; text-underline-offset: 3px; }
 .contact-list { display: grid; gap: 16px; }
 .contact-list li > * { display: flex; align-items: center; gap: 16px; color: var(--n0); }
 .contact-list .ib { width: 64px; height: 64px; flex: none; display: grid; place-items: center; background: var(--bg-3); border: 1px solid var(--border); border-radius: 8px; color: var(--p2); }
@@ -958,6 +960,7 @@ Recibo::<span class="k">pdf</span>(<span class="f">$pagos</span>)-&gt;<span clas
           <div class="field"><input id="f-email" name="email" type="email" placeholder=" " required autocomplete="email" enterkeyhint="next" aria-describedby="f-email-err"><label data-i18n="t125" for="f-email">Correo</label><p class="field-error" id="f-email-err" hidden></p></div>
           <div class="field"><input id="f-subject" name="subject" placeholder=" " enterkeyhint="next"><label data-i18n="t126" for="f-subject">Asunto (opcional)</label></div>
           <div class="field full"><textarea id="f-msg" name="message" placeholder=" " required aria-describedby="f-msg-err"></textarea><label data-i18n="t127" for="f-msg">Mensaje</label><p class="field-error" id="f-msg-err" hidden></p></div>
+          <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="full"><button data-i18n="t128" class="send" type="submit">Enviar <svg aria-hidden="true" focusable="false"><use href="icons.svg#i-arrow"/></svg></button><p class="form-status" id="form-status" role="status"></p></div>
         </form>
       </div>
@@ -1180,8 +1183,11 @@ Recibo::<span class="k">pdf</span>(<span class="f">$pagos</span>)-&gt;<span clas
   }), { rootMargin: '-45% 0px -50% 0px' });
   ['inicio', 'servicios', 'proyectos', 'experiencia', 'contacto'].forEach(id => io.observe(document.getElementById(id)));
 
-  // Formulario: valida con mensajes propios (en el idioma elegido) y arma un correo (sitio estático, sin servidor)
+  // Formulario: valida con mensajes propios (en el idioma elegido) y envía el mensaje con Web3Forms.
+  // La clave es pública por diseño: solo dirige los mensajes a mi correo. Si queda vacía, se usa mailto.
+  const WEB3FORMS_KEY = '6fb639a1-3fe9-498f-9e8e-29060d04fcce';
   const form = document.getElementById('form'), formStatus = document.getElementById('form-status');
+  const sendBtn = form.querySelector('.send'), sendES = sendBtn.innerHTML;
   const fieldMsg = {
     name: el => el.value.trim() ? '' : t('Escribe tu nombre', 'Enter your name'),
     email: el => !el.value.trim() ? t('Escribe tu correo', 'Enter your email')
@@ -1200,20 +1206,53 @@ Recibo::<span class="k">pdf</span>(<span class="f">$pagos</span>)-&gt;<span clas
     el.addEventListener('blur', () => { if (el.value.trim() || el.hasAttribute('aria-invalid')) checkField(el); });
     el.addEventListener('input', () => { if (el.hasAttribute('aria-invalid')) checkField(el); });
   });
-  const sentText = () => t('Se abrió tu programa de correo con el mensaje listo. Si no se abrió, escríbeme a davega066@gmail.com.',
-    "Your email app opened with the message ready. If it didn't, write to me at davega066@gmail.com.");
+  const mailtoHref = d => 'mailto:davega066@gmail.com?subject=' + encodeURIComponent(d.subject || t('Contacto desde el portafolio', 'Contact from your portfolio'))
+    + '&body=' + encodeURIComponent(`${d.message}\n\n— ${d.name}\n${d.email}${d.phone ? '\n' + d.phone : ''}`);
+  let lastData = null, lastEmail = '';
+  // Textos de la línea de estado según el resultado; se vuelven a escribir si se cambia el idioma
+  function renderStatus() {
+    const s = formStatus.dataset.state;
+    if (s === 'sending') formStatus.textContent = t('Enviando…', 'Sending…');
+    else if (s === 'ok') formStatus.textContent = t(`Mensaje enviado. Te responderé a ${lastEmail} lo antes posible.`, `Message sent. I'll reply to ${lastEmail} as soon as I can.`);
+    else if (s === 'mailto') formStatus.textContent = t('Se abrió tu programa de correo con el mensaje listo. Si no se abrió, escríbeme a davega066@gmail.com.',
+      "Your email app opened with the message ready. If it didn't, write to me at davega066@gmail.com.");
+    else if (s === 'error') {
+      formStatus.textContent = t('No se pudo enviar. Escríbeme a ', "It couldn't be sent. Write to me at ");
+      const a = document.createElement('a'); a.href = mailtoHref(lastData); a.textContent = 'davega066@gmail.com';
+      formStatus.append(a, t(' y el mensaje irá listo.', ' and your message will be ready to go.'));
+    } else formStatus.textContent = '';
+  }
+  const setStatus = s => { s ? formStatus.dataset.state = s : delete formStatus.dataset.state; renderStatus(); };
+  const setSending = on => { sendBtn.disabled = on; on ? sendBtn.setAttribute('aria-busy', 'true') : sendBtn.removeAttribute('aria-busy');
+    sendBtn.innerHTML = on ? t('Enviando…', 'Sending…') : (lang === 'en' ? EN.t128 : sendES); };
   function refreshFormText() {
     checkedFields.forEach(el => { if (el.hasAttribute('aria-invalid')) checkField(el); });
-    if (formStatus.dataset.state === 'sent') formStatus.textContent = sentText();
+    renderStatus();
+    if (sendBtn.disabled) sendBtn.innerHTML = t('Enviando…', 'Sending…');
   }
-  form.addEventListener('submit', e => {
+  form.addEventListener('submit', async e => {
     e.preventDefault();
+    if (sendBtn.disabled) return;
     const invalid = checkedFields.filter(el => !checkField(el));
-    if (invalid.length) { formStatus.textContent = ''; delete formStatus.dataset.state; invalid[0].focus(); return; }
+    if (invalid.length) { setStatus(null); invalid[0].focus(); return; }
     const d = Object.fromEntries(new FormData(form));
-    const body = `${d.message}\n\n— ${d.name}\n${d.email}${d.phone ? '\n' + d.phone : ''}`;
-    location.href = 'mailto:davega066@gmail.com?subject=' + encodeURIComponent(d.subject || t('Contacto desde el portafolio', 'Contact from your portfolio')) + '&body=' + encodeURIComponent(body);
-    formStatus.dataset.state = 'sent'; formStatus.textContent = sentText();
+    lastData = d; lastEmail = d.email.trim();
+    if (form.elements.botcheck.checked) { form.reset(); setStatus('ok'); return; } // bot: se descarta sin avisarle
+    if (!WEB3FORMS_KEY) { location.href = mailtoHref(d); setStatus('mailto'); return; }
+    const payload = { access_key: WEB3FORMS_KEY, subject: d.subject.trim() || t('Contacto desde el portafolio', 'Contact from your portfolio'),
+      from_name: 'Portafolio de César Barrios', name: d.name.trim(), email: lastEmail, message: d.message.trim(), botcheck: false };
+    if (d.phone.trim()) payload[t('Teléfono', 'Phone')] = d.phone.trim();
+    setSending(true); setStatus('sending');
+    const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 15000);
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload), signal: ctrl.signal });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.success) throw new Error(json.message || (json.body && json.body.message) || res.status);
+      form.reset(); setStatus('ok');
+    } catch (err) {
+      setStatus('error');
+    } finally { clearTimeout(timer); setSending(false); }
   });
 
   document.getElementById('year').textContent = new Date().getFullYear();
