@@ -13,9 +13,10 @@
 <style>
 @property --angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
 :root, [data-theme="dark"] {
-  --bg: #1f1f24; --bg-1: #24242d; --bg-3: #272730; --bg-6: #2a2a31;
-  --border: #3b413d; --tile: #24242d;
-  --n0: #ffffff; --n100: #e9e9ea; --n200: #bcbcbe; --n250: #a3a3a8; --n300: #8f8f92; --n400: #79797c; --muted: #9a9a9e; --n500: #636366; --n600: #3b3b41;
+  /* Tres capas como en el claro: página más profunda, secciones un escalón arriba y tarjetas internas otro más */
+  --bg: #17171b; --bg-1: #2b2b35; --bg-3: #23232b; --bg-6: #33333e;
+  --border: #3f4c41; --tile: #2b2b35; /* borde con el mismo tinte verde que #c0dcbc */
+  --n0: #ffffff; --n100: #e9e9ea; --n200: #bcbcbe; --n250: #a3a3a8; --n300: #99999d; --n400: #79797c; --muted: #9a9a9e; --n500: #636366; --n600: #3b3b41;
   --p1: #6e4ef2;          /* morado */
   --p2: #a8ff53;          /* verde */
   --hl: #f778ba;          /* rosa de resaltado */
@@ -28,7 +29,7 @@
   --grid: rgba(255,255,255,.045);
   --grid-strong: rgba(255,255,255,.06);
   --matrix: %23a8ff53;
-  --shadow: none;
+  --shadow: 0 14px 34px -12px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.04);
   color-scheme: dark;
 }
 [data-theme="light"] {
@@ -197,7 +198,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .h2 { color: var(--n0); font-size: 35px; line-height: 42px; font-weight: 700; }
 .h2 .soft { color: var(--n300); }
 .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px; }
-.svc { background: var(--bg-3); border: 1px solid var(--border); border-radius: 6px; padding: 36px 36px 34px; }
+.svc { background: var(--bg-1); border: 1px solid var(--border); border-radius: 6px; padding: 36px 36px 34px; }
 .svc svg { width: 22px; height: 22px; color: var(--n0); }
 .svc h3 { color: var(--n0); font-size: 20px; line-height: 24px; font-weight: 500; margin: 14px 0 10px; }
 .svc p { color: var(--n300); font-size: 14px; line-height: 21px; }
@@ -333,12 +334,10 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .btn-gradient:hover { transform: translateY(-2px); filter: brightness(1.08); }
 .btn-gradient svg { width: 18px; height: 18px; }
 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; align-items: start; }
-.col { padding: 40px; border: 2px solid transparent; border-radius: 16px; background: linear-gradient(var(--bg-1), var(--bg-1)) padding-box, var(--col-border) border-box; box-shadow: var(--shadow); }
+.col { padding: 40px; border: 2px solid transparent; border-radius: 16px; background: linear-gradient(var(--bg-3), var(--bg-3)) padding-box, var(--col-border) border-box; box-shadow: var(--shadow); }
 .col-title { display: flex; align-items: flex-end; gap: 10px; color: var(--n0); font-size: 35px; line-height: 42px; font-weight: 600; padding-bottom: 8px; position: relative; border-bottom: 3px solid var(--n600); }
 [data-theme="light"] .col-title { border-bottom-color: #e8e8e8; }
-/* Tema claro: las columnas de Experiencia van en blanco sobre la página verdosa, y sus tarjetas con el tinte leve */
-[data-theme="light"] .col { background: linear-gradient(#fff, #fff) padding-box, var(--col-border) border-box; }
-[data-theme="light"] .svc { background: var(--bg-1); }
+/* Ambos temas: las columnas de Experiencia usan la capa de sección (--bg-3) y sus tarjetas la capa interna (--bg-1) */
 .col-title::after { content: ""; position: absolute; left: 0; bottom: -3px; width: 50px; height: 3px; background: var(--p1); }
 .col-title svg { width: 44px; height: 44px; color: var(--p1); }
 .items { margin-top: 32px; display: grid; gap: 32px; }
@@ -470,8 +469,8 @@ main:focus { outline: none; }
 /* ===== Paleta alternativa (se activa al hacer clic en la paleta del footer) =====
    Base: #1b1725 · #534b62 · #a499b3 · #d0bcd5 · #226ce0; el resto son claroscuros de esos mismos tonos */
 [data-palette="alt"] {
-  --bg: #1b1725; --bg-1: #201b2b; --bg-3: #241f30; --bg-6: #282236;
-  --border: #3d3550; --tile: #201b2b;
+  --bg: #141119; --bg-1: #2a2438; --bg-3: #221d2d; --bg-6: #322b42;
+  --border: #463d5c; --tile: #2a2438;
   --n0: #f6f1f8; --n100: #ebe3ee; --n200: #ddd2e2; --n250: #c3b6cc; --n300: #a499b3; --n400: #8a7f9c; --muted: #a499b3; --n500: #6c6380; --n600: #534b62;
   --p1: #226ce0; --p2: #8fb3f5; --hl: #d0bcd5; --code: #d0bcd5; --arrow-bg: #d0bcd5;
   --nav: #241f30; --nav-btn: #2e283b; --nav-link: rgba(246,241,248,.55);
