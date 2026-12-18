@@ -45,3 +45,6 @@ paleta-tim.html
 # Reportes de Lighthouse
 lh-*.html
 lh-*.json
+
+# Configuración local de Impeccable
+.impeccable/
