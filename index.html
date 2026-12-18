@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es" data-theme="dark" data-palette="alt">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://davlink.github.io/portafolio/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#17171b">
+<meta name="theme-color" content="#141119">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://davlink.github.io/portafolio/">
 <meta property="og:title" content="César Barrios · Desarrollador Full-Stack">
@@ -1004,7 +1004,7 @@ Recibo::<span class="k">pdf</span>(<span class="f">$pagos</span>)-&gt;<span clas
   </div>
   <nav aria-label="Pie de página"><a data-i18n="t6" href="#inicio">Sobre mí</a><a data-i18n="t8" href="#servicios">Servicios</a><a data-i18n="t9" href="#proyectos">Proyectos</a><a data-i18n="t7" href="#experiencia">Experiencia</a><a data-i18n="t10" href="#contacto">Contacto</a></nav>
   <p>© <span id="year">2026</span> César D. Barrios</p>
-  <button type="button" class="palette-bar" id="paletteBtn" aria-pressed="false" aria-label="Cambiar a la paleta lila y azul"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
+  <button type="button" class="palette-bar" id="paletteBtn" aria-pressed="false" aria-label="Cambiar a la paleta verde y morada"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
 </footer>
 
 <script>
@@ -1024,7 +1024,7 @@ Recibo::<span class="k">pdf</span>(<span class="f">$pagos</span>)-&gt;<span clas
   });
   // Paleta alternativa: clic en la paleta del footer (tampoco se guarda nada)
   const palBtn = document.getElementById('paletteBtn');
-  const palLabel = () => { const on = root.getAttribute('data-palette') === 'alt'; palBtn.setAttribute('aria-pressed', String(on)); palBtn.setAttribute('aria-label', on ? t('Volver a la paleta original', 'Back to the original palette') : t('Cambiar a la paleta lila y azul', 'Switch to the lilac and blue palette')); };
+  const palLabel = () => { const on = root.getAttribute('data-palette') !== 'alt'; palBtn.setAttribute('aria-pressed', String(on)); palBtn.setAttribute('aria-label', on ? t('Volver a la paleta lila y azul', 'Back to the lilac and blue palette') : t('Cambiar a la paleta verde y morada', 'Switch to the green and purple palette')); };
   palBtn.addEventListener('click', () => { if (root.getAttribute('data-palette') === 'alt') root.removeAttribute('data-palette'); else root.setAttribute('data-palette', 'alt'); palLabel(); });
   const themeLabel = () => themeBtn.setAttribute('aria-label', root.getAttribute('data-theme') === 'light' ? t('Cambiar a tema oscuro', 'Switch to dark theme') : t('Cambiar a tema claro', 'Switch to light theme'));
 
