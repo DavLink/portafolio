@@ -224,6 +224,9 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .projects .h2 { margin-top: 4px; }
 /* Carrusel con vista previa: la diapositiva actual al centro y las vecinas asomando a los lados */
 .proj-box { --w: 86%; --gap: 18px; margin-top: 26px; position: relative; overflow: hidden; outline: none; border-radius: 12px; }
+/* Las vecinas se desvanecen hacia los bordes en vez de cortarse en seco */
+.proj-box { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); }
+.proj-box:focus-visible { -webkit-mask-image: none; mask-image: none; }
 .proj-box:focus-visible { outline: 2px solid var(--p2); outline-offset: -2px; }
 .proj-track { display: flex; gap: var(--gap); transition: transform .6s cubic-bezier(.22,1,.36,1); }
 .slide { flex: 0 0 var(--w); display: grid; grid-template-columns: 444px 1fr; align-content: start; gap: 40px; padding: 32px;
@@ -660,7 +663,7 @@ main:focus { outline: none; }
   .proj-nav { gap: 8px; margin-top: 14px; padding: 0; }
   .proj-pager { min-width: 0; }
   .proj-dots { min-width: 0; } .proj-dots button { min-width: 8px; } .proj-dots button[aria-current="true"] { min-width: 18px; }
-  .proj-box { --w: 82%; --gap: 8px; } /* las tarjetas vecinas asoman por los lados para que se note que hay más proyectos */
+  .proj-box { --w: 82%; --gap: 8px; -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.25) 0, #000 6%, #000 94%, rgba(0,0,0,.25) 100%); mask-image: linear-gradient(90deg, rgba(0,0,0,.25) 0, #000 6%, #000 94%, rgba(0,0,0,.25) 100%); } /* las tarjetas vecinas asoman por los lados para que se note que hay más proyectos */
   .proj-dots button { width: 16px; } .proj-dots button[aria-current="true"] { width: 30px; }
   .proj-dots button::before { left: 2px; right: 2px; }
   .proj-pager { gap: 10px; }
