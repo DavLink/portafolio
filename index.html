@@ -23,12 +23,13 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"César David Barrios","jobTitle":"Desarrollador Full-Stack","url":"https://davlink.github.io/portafolio/","image":"https://davlink.github.io/portafolio/og-image.jpg","address":{"@type":"PostalAddress","addressCountry":"VE"},"knowsAbout":["WordPress","WooCommerce","Magento 2","PHP","Laravel","Python","SAP","Salesforce"],"sameAs":["https://www.linkedin.com/in/cesardavid0694","https://github.com/DavLink"]}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" as="style">
-<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" href="fonts/urbanist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="foto-confondo-540.webp" as="image" imagesrcset="foto-confondo-360.webp 360w, foto-confondo-540.webp 540w, foto-confondo-720.webp 720w, foto-confondo.webp 864w" imagesizes="(max-width: 767.98px) 300px, 504px" fetchpriority="high">
 <style>
+/* Fuentes servidas desde el propio sitio (licencia OFL): sin conexiones extra a Google Fonts */
+@font-face { font-family: "Urbanist"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/urbanist.woff2) format("woff2"); }
+@font-face { font-family: "DM Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/dm-mono-400.woff2) format("woff2"); }
+@font-face { font-family: "DM Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/dm-mono-500.woff2) format("woff2"); }
 /* Escala de radios: pequeño (insignias, íconos), medio (controles y piezas internas), grande (contenedores) */
 :root { --r-sm: 4px; --r-md: 8px; --r-lg: 12px; }
 /* Fuente de respaldo con las medidas de Urbanist: el texto no salta cuando llega la fuente real */
@@ -223,12 +224,12 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 /* Proyectos: lista vertical agrupada por empresa; todo visible sin pasar diapositivas */
 .proj-group { margin-top: 18px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
 .proj-group:first-child { margin-top: 18px; }
-.proj-group h3 { font: 500 13px/1.4 "DM Mono", monospace; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.proj-group p { font: 500 13px/1.4 "DM Mono", monospace; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .proj-at { display: none; margin-bottom: 4px; font: 500 12px/1.4 "DM Mono", monospace; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .proj-list { display: grid; gap: 16px; list-style: none; padding: 0; }
 .proj { display: grid; grid-template-columns: 340px 1fr; gap: 32px; align-items: start; padding: 20px; background: var(--bg-1); border: 1px solid var(--border); border-radius: var(--r-lg); }
 .proj .mock { height: 224px; }
-.proj h4 { color: var(--p2-text); font-size: 22px; line-height: 1.25; font-weight: 700; }
+.proj h3 { color: var(--p2-text); font-size: 22px; line-height: 1.25; font-weight: 700; }
 .proj-meta { margin-top: 6px; font: 13px/1.5 "DM Mono", monospace; color: var(--n300); }
 .proj .desc { margin-top: 10px; color: var(--n250); font-weight: 500; }
 .proj-tech { margin-top: 12px; font: 500 13px/1.5 "DM Mono", monospace; color: var(--n200); }
@@ -249,7 +250,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
   .proj-dots button:focus-visible { outline: 2px solid var(--p2); outline-offset: 2px; border-radius: var(--r-sm); }
 }
 @media (max-width: 767.98px) and (prefers-reduced-motion: no-preference) { .proj-list { scroll-behavior: smooth; } }
-@media (max-width: 575.98px) { .proj { padding: 14px; } .proj h4 { font-size: 19px; } .proj .desc { font-size: 15px; line-height: 1.5; } .proj .mock { height: 210px; } }
+@media (max-width: 575.98px) { .proj { padding: 14px; } .proj h3 { font-size: 19px; } .proj .desc { font-size: 15px; line-height: 1.5; } .proj .mock { height: 210px; } }
 .mock { height: 295px; border-radius: var(--r-md); background: #16161a; border: 1px solid var(--border); overflow: hidden; }
 [data-theme="light"] .mock { background: #f6f4fd; }
 .mock-bar { display: flex; align-items: center; gap: 6px; padding: 10px 12px; background: var(--bg-1); border-bottom: 1px solid var(--border); }
@@ -257,7 +258,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .mock-bar i:first-child { background: var(--p2); }
 .mock-bar em { margin-left: 8px; font: 11px "DM Mono", monospace; color: var(--n300); font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mock pre { padding: 18px 20px; font: 12px/1.75 "DM Mono", monospace; color: var(--n200); white-space: pre-wrap; overflow-wrap: anywhere; }
-.mock .k { color: var(--p2); } .mock .s { color: #f778ba; } .mock .c { color: var(--n400); } .mock .f { color: var(--n0); }
+.mock .k { color: var(--p2); } .mock .s { color: #f778ba; } .mock .c { color: var(--n300); } .mock .f { color: var(--n0); }
 [data-theme="light"] .mock .s { color: #a8457a; }
 
 /* Diagramas con logos de las tecnologías */
@@ -711,7 +712,7 @@ main:focus { outline: none; }
       <div class="hero-card panel hero-panel">
         <div class="hex-wrap">
           <div class="hex-img">
-            <img src="foto-confondo.webp" srcset="foto-confondo-720.webp 720w, foto-confondo.webp 864w" sizes="(max-width: 1199px) 90vw, 548px" alt="Foto de César Barrios" width="864" height="778" decoding="async" fetchpriority="high">
+            <img src="foto-confondo-540.webp" srcset="foto-confondo-360.webp 360w, foto-confondo-540.webp 540w, foto-confondo-720.webp 720w, foto-confondo.webp 864w" sizes="(max-width: 767.98px) 300px, 504px" alt="Foto de César Barrios" width="864" height="778" decoding="async" fetchpriority="high">
           </div>
           <div class="hex-badge" aria-hidden="true"><svg aria-hidden="true" focusable="false"><use href="icons.svg#i-code"/></svg></div>
         </div>
@@ -762,12 +763,12 @@ main:focus { outline: none; }
       <span data-i18n="t35" class="eyebrow">Proyectos</span>
       <h2 data-i18n="t36" class="h2">Algunos de mis proyectos</h2>
       <ul class="proj-list">
-          <li class="proj-group"><h3 data-i18n="pg1">En Forma, agencia de MoovMediaGroup (Chile) · 2022 – hoy</h3></li>
+          <li class="proj-group"><p data-i18n="pg1">En Forma, agencia de MoovMediaGroup (Chile) · 2022 – hoy</p></li>
           <li class="proj">
             <figure class="mock shot"><div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><em>santaritaonline.com</em></div><div class="shot-body"><img src="proyectos/santa-rita.webp" srcset="proyectos/santa-rita-480.webp 480w, proyectos/santa-rita-640.webp 640w, proyectos/santa-rita.webp 888w" sizes="(max-width: 767.98px) 76vw, (max-width: 1199px) 80vw, 444px" alt="Portada de la tienda Santa Rita Online (captura de 2026)" width="888" height="592" decoding="async"><ol class="flow" aria-label="Flujo: WooCommerce, SAP · SOAP, Merchant Center"><li>WooCommerce</li><li>SAP · SOAP</li><li>Merchant Center</li></ol></div></figure>
             <div class="proj-body">
               <p data-i18n="pa1" class="proj-at">En Forma (Chile)</p>
-              <h4 data-i18n="t43">E-commerce de vinos integrado con SAP</h4>
+              <h3 data-i18n="t43">E-commerce de vinos integrado con SAP</h3>
               <p class="proj-meta"><span data-i18n="t59">Viña Santa Rita</span> · <span data-i18n="t60">E-commerce e integración ERP</span> · <span>2022 – 2026</span></p>
               <p data-i18n="t51" class="desc">Tienda online de una viña conectada a SAP: pedidos, clientes y stock se sincronizan solos. Sumé cupones para un programa de referidos, landings de campaña y reduje un 99% los errores JavaScript.</p>
               <p class="proj-tech">PHP · WooCommerce · SAP (SOAP) · JavaScript</p>
@@ -783,7 +784,7 @@ main:focus { outline: none; }
 Recibo::<span class="k">pdf</span>(<span class="f">$pagos</span>)-&gt;<span class="k">descargar</span>();</pre></div>
             <div class="proj-body">
               <p data-i18n="pa1" class="proj-at">En Forma (Chile)</p>
-              <h4 data-i18n="t44">Portal de clientes para una financiera</h4>
+              <h3 data-i18n="t44">Portal de clientes para una financiera</h3>
               <p class="proj-meta"><span data-i18n="t61">AgeCapital y Veinsa (Costa Rica)</span> · <span data-i18n="t62">Integración financiera</span> · <span>2022 – 2023</span></p>
               <p data-i18n="t52" class="desc">Portal donde los clientes de una financiera automotriz consultan sus créditos, pagos e historial y descargan recibos en PDF, con datos tomados directamente del sistema bancario. También sincronicé su catálogo de repuestos.</p>
               <p class="proj-tech" data-i18n="t63">PHP · MySQL · APIs REST · Quickbase · Azure</p>
@@ -793,7 +794,7 @@ Recibo::<span class="k">pdf</span>(<span class="f">$pagos</span>)-&gt;<span clas
             <figure class="mock shot"><div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><em>mgmotor.cl</em></div><div class="shot-body"><img src="proyectos/mg-motor.webp" srcset="proyectos/mg-motor-480.webp 480w, proyectos/mg-motor-640.webp 640w, proyectos/mg-motor.webp 888w" sizes="(max-width: 767.98px) 76vw, (max-width: 1199px) 80vw, 444px" loading="lazy" alt="Portada de MG Motor Chile (captura de 2026)" width="888" height="592" decoding="async"><ol class="flow" aria-label="Flujo: Formulario, Salesforce, Fichas en S3"><li data-i18n="t73">Formulario</li><li>Salesforce</li><li data-i18n="t74">Fichas en S3</li></ol></div></figure>
             <div class="proj-body">
               <p data-i18n="pa1" class="proj-at">En Forma (Chile)</p>
-              <h4 data-i18n="t45">Leads y fichas técnicas para una marca automotriz</h4>
+              <h3 data-i18n="t45">Leads y fichas técnicas para una marca automotriz</h3>
               <p class="proj-meta"><span data-i18n="t64">MG Motor Chile y Argentina</span> · <span data-i18n="t65">Web corporativa y CRM</span> · <span>2024 – 2026</span></p>
               <p data-i18n="t53" class="desc">Formulario de cotización que envía cada lead a Salesforce, gestor de fichas técnicas en PDF y reportes de leads para el equipo comercial. Apoyé el lanzamiento del nuevo sitio en Chile y Argentina.</p>
               <p class="proj-tech">PHP · MySQL · Salesforce · AWS S3 · CloudFront</p>
@@ -803,7 +804,7 @@ Recibo::<span class="k">pdf</span>(<span class="f">$pagos</span>)-&gt;<span clas
             <figure class="mock shot"><div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><em>imega.cl</em></div><div class="shot-body"><img src="proyectos/ventus-imega.webp" srcset="proyectos/ventus-imega-480.webp 480w, proyectos/ventus-imega-640.webp 640w, proyectos/ventus-imega.webp 888w" sizes="(max-width: 767.98px) 76vw, (max-width: 1199px) 80vw, 444px" loading="lazy" alt="Portada de Imega, del grupo Ventus (captura de 2026)" width="888" height="592" decoding="async"><ol class="flow" aria-label="Flujo: Formulario, reCAPTCHA · puntaje, Envío o bloqueo"><li data-i18n="t73">Formulario</li><li data-i18n="t75">reCAPTCHA · puntaje</li><li data-i18n="t76">Envío o bloqueo</li></ol></div></figure>
             <div class="proj-body">
               <p data-i18n="pa1" class="proj-at">En Forma (Chile)</p>
-              <h4 data-i18n="t46">Seguridad web y protección contra bots</h4>
+              <h3 data-i18n="t46">Seguridad web y protección contra bots</h3>
               <p class="proj-meta"><span data-i18n="t66">Sinergia y Ventus</span> · <span data-i18n="t67">Seguridad web</span> · <span>2024 – 2026</span></p>
               <p data-i18n="t54" class="desc">Protección de formularios contra bots con reCAPTCHA Enterprise, corrección de 14 vulnerabilidades halladas en una auditoría de seguridad de un portal B2B y recuperación de un sitio tras el hackeo de su servidor.</p>
               <p class="proj-tech">WordPress · reCAPTCHA Enterprise · WPScan · Linux/SSH · Playwright</p>
@@ -813,7 +814,7 @@ Recibo::<span class="k">pdf</span>(<span class="f">$pagos</span>)-&gt;<span clas
             <figure class="mock shot"><div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><em>avanxa.com</em></div><div class="shot-body"><img src="proyectos/avanxa.webp" srcset="proyectos/avanxa-480.webp 480w, proyectos/avanxa-640.webp 640w, proyectos/avanxa.webp 888w" sizes="(max-width: 767.98px) 76vw, (max-width: 1199px) 80vw, 444px" loading="lazy" alt="Portada de Avanxa (captura de 2026)" width="888" height="592" decoding="async"><ol class="flow" aria-label="Flujo: WooCommerce, Open edX, Certificado"><li>WooCommerce</li><li>Open edX</li><li data-i18n="t77">Certificado</li></ol></div></figure>
             <div class="proj-body">
               <p data-i18n="pa1" class="proj-at">En Forma (Chile)</p>
-              <h4 data-i18n="t47">Plataforma de cursos en línea</h4>
+              <h3 data-i18n="t47">Plataforma de cursos en línea</h3>
               <p class="proj-meta"><span data-i18n="t68">Avanxa</span> · <span data-i18n="t69">E-learning y e-commerce</span> · <span>2022 – 2024</span></p>
               <p data-i18n="t55" class="desc">Plataforma de cursos Open edX conectada a una tienda WooCommerce: al comprar un curso, el alumno queda inscrito automáticamente. Además, diplomas y certificados, cupones por institución y encuestas por curso.</p>
               <p class="proj-tech">Open edX · Python · WooCommerce · PHP</p>
@@ -823,18 +824,18 @@ Recibo::<span class="k">pdf</span>(<span class="f">$pagos</span>)-&gt;<span clas
             <figure class="mock shot"><div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><em>app/design/frontend/Janssen/store</em></div><div class="shot-body diagram"><ol class="tech-flow" aria-label="Flujo: Magento 2, reCAPTCHA v3, MySQL, Landing"><li class="tech"><span class="logo"><svg aria-hidden="true" focusable="false" style="color:#f46f25"><use href="icons.svg#b-magento"/></svg></span><b>Magento 2</b><small data-i18n="tj5">tienda</small></li><li class="tech"><span class="logo"><svg aria-hidden="true" focusable="false" style="color:#4285f4"><use href="icons.svg#i-lock"/></svg></span><b>reCAPTCHA v3</b><small data-i18n="tj6">formularios</small></li><li class="tech"><span class="logo"><svg aria-hidden="true" focusable="false" style="color:#4479a1"><use href="icons.svg#b-mysql"/></svg></span><b>MySQL</b><small data-i18n="tj7">cotizaciones</small></li><li class="tech"><span class="logo"><svg aria-hidden="true" focusable="false" style="color:#6e4ef2"><use href="icons.svg#i-window"/></svg></span><b>Landing</b><small data-i18n="tj8">campañas</small></li></ol><figcaption data-i18n="tj9">Formularios de cotización protegidos y landings de campaña</figcaption></div></figure>
             <div class="proj-body">
               <p data-i18n="pa1" class="proj-at">En Forma (Chile)</p>
-              <h4 data-i18n="tj1">Tienda Magento 2 para maquinaria pesada</h4>
+              <h3 data-i18n="tj1">Tienda Magento 2 para maquinaria pesada</h3>
               <p class="proj-meta"><span data-i18n="tj3">Janssen Maquinaria</span> · <span data-i18n="tj4">E-commerce y landings</span> · <span>2022 – 2024</span></p>
               <p data-i18n="tj2" class="desc">Mantenimiento de la tienda Magento 2 de un distribuidor de maquinaria pesada: formularios de cotización protegidos con reCAPTCHA, landing para la campaña de retroexcavadoras CASE y corrección del buscador de productos.</p>
               <p class="proj-tech">PHP · Magento 2 · MySQL · reCAPTCHA v3</p>
             </div>
           </li>
-          <li class="proj-group"><h3 data-i18n="pg2">En SBmedical (Miami, EE. UU.) · 2020 – 2022</h3></li>
+          <li class="proj-group"><p data-i18n="pg2">En SBmedical (Miami, EE. UU.) · 2020 – 2022</p></li>
           <li class="proj">
             <figure class="mock shot"><div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><em>app/code/Vendor/Checkout</em></div><div class="shot-body diagram"><ol class="tech-flow" aria-label="Flujo: Magento 2, Observer, MySQL, Cron"><li class="tech"><span class="logo"><svg aria-hidden="true" focusable="false" style="color:#f46f25"><use href="icons.svg#b-magento"/></svg></span><b>Magento 2</b><small>checkout</small></li><li class="tech"><span class="logo"><svg aria-hidden="true" focusable="false" style="color:#777bb4"><use href="icons.svg#b-php"/></svg></span><b>Observer</b><small>PHP</small></li><li class="tech"><span class="logo"><svg aria-hidden="true" focusable="false" style="color:#4479a1"><use href="icons.svg#b-mysql"/></svg></span><b>MySQL</b><small data-i18n="t81">pedidos</small></li><li class="tech"><span class="logo"><svg aria-hidden="true" focusable="false" style="color:#6e4ef2"><use href="icons.svg#i-clock"/></svg></span><b>Cron</b><small data-i18n="t82">cada hora</small></li></ol><figcaption data-i18n="t90">Módulo a medida sobre el flujo de compra</figcaption></div></figure>
             <div class="proj-body">
               <p data-i18n="pa2" class="proj-at">En SBmedical (Miami)</p>
-              <h4 data-i18n="t48">Módulos a medida en Magento 2</h4>
+              <h3 data-i18n="t48">Módulos a medida en Magento 2</h3>
               <p class="proj-meta"><span>E-commerce</span> · <span>2020 – 2022</span></p>
               <p data-i18n="t56" class="desc">Módulos a medida para una tienda de insumos médicos en EE. UU.: cambios en el checkout, correos automáticos a clientes, herramientas para el panel de administración y tareas programadas. También mejoré rendimiento y accesibilidad.</p>
               <p class="proj-tech">PHP · Magento 2 · MySQL · JavaScript</p>
@@ -844,7 +845,7 @@ Recibo::<span class="k">pdf</span>(<span class="f">$pagos</span>)-&gt;<span clas
             <figure class="mock shot"><div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><em>scraper/proveedores.py</em></div><div class="shot-body diagram"><ol class="tech-flow" aria-label="Flujo: Proveedores, Playwright, Python, MySQL"><li class="tech"><span class="logo"><svg aria-hidden="true" focusable="false" style="color:#3b82f6"><use href="icons.svg#i-globe"/></svg></span><b data-i18n="t78">Proveedores</b><small data-i18n="t83">sitios web</small></li><li class="tech"><span class="logo"><svg aria-hidden="true" focusable="false"><use href="icons.svg#b-playwright"/></svg></span><b>Playwright</b><small data-i18n="t84">extracción</small></li><li class="tech"><span class="logo"><svg aria-hidden="true" focusable="false" style="color:#3776ab"><use href="icons.svg#b-python"/></svg></span><b>Python</b><small data-i18n="t85">normaliza</small></li><li class="tech"><span class="logo"><svg aria-hidden="true" focusable="false" style="color:#4479a1"><use href="icons.svg#b-mysql"/></svg></span><b>MySQL</b><small data-i18n="t86">catálogo</small></li></ol><figcaption data-i18n="t92">Migrado de <span class="was"><svg aria-hidden="true" focusable="false" style="color:#43b02a"><use href="icons.svg#b-selenium"/></svg>Selenium</span> a Playwright</figcaption></div></figure>
             <div class="proj-body">
               <p data-i18n="pa2" class="proj-at">En SBmedical (Miami)</p>
-              <h4 data-i18n="t49">Scraping de proveedores y competidores</h4>
+              <h3 data-i18n="t49">Scraping de proveedores y competidores</h3>
               <p class="proj-meta"><span data-i18n="t71">Automatización de datos</span> · <span>2020 – 2022</span></p>
               <p data-i18n="t57" class="desc">Scripts que recopilan precios y catálogos de proveedores y competidores y los dejan en un formato uniforme, listos para usar. Migré el proyecto de Selenium a Playwright.</p>
               <p class="proj-tech">Python · Playwright · Selenium</p>
@@ -854,7 +855,7 @@ Recibo::<span class="k">pdf</span>(<span class="f">$pagos</span>)-&gt;<span clas
             <figure class="mock shot"><div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><em>tareas/actualizar_tiendas.py</em></div><div class="shot-body diagram"><ol class="tech-flow" aria-label="Flujo: Catálogo, Python, 12 tiendas"><li class="tech"><span class="logo"><svg aria-hidden="true" focusable="false" style="color:#4479a1"><use href="icons.svg#b-mysql"/></svg></span><b data-i18n="t79">Catálogo</b><small data-i18n="t87">fuente única</small></li><li class="tech"><span class="logo"><svg aria-hidden="true" focusable="false" style="color:#3776ab"><use href="icons.svg#b-python"/></svg></span><b>Python</b><small data-i18n="t88">tareas programadas</small></li><li class="tech stores"><span class="store-grid" aria-hidden="true"><svg aria-hidden="true" focusable="false"><use href="icons.svg#i-store"/></svg><svg aria-hidden="true" focusable="false"><use href="icons.svg#i-store"/></svg><svg aria-hidden="true" focusable="false"><use href="icons.svg#i-store"/></svg><svg aria-hidden="true" focusable="false"><use href="icons.svg#i-store"/></svg><svg aria-hidden="true" focusable="false"><use href="icons.svg#i-store"/></svg><svg aria-hidden="true" focusable="false"><use href="icons.svg#i-store"/></svg><svg aria-hidden="true" focusable="false"><use href="icons.svg#i-store"/></svg><svg aria-hidden="true" focusable="false"><use href="icons.svg#i-store"/></svg><svg aria-hidden="true" focusable="false"><use href="icons.svg#i-store"/></svg><svg aria-hidden="true" focusable="false"><use href="icons.svg#i-store"/></svg><svg aria-hidden="true" focusable="false"><use href="icons.svg#i-store"/></svg><svg aria-hidden="true" focusable="false"><use href="icons.svg#i-store"/></svg></span><b data-i18n="t80">12 tiendas</b><small data-i18n="t89">actualizadas</small></li></ol><figcaption data-i18n="t91">Diferencias por tienda, enviadas por API</figcaption></div></figure>
             <div class="proj-body">
               <p data-i18n="pa2" class="proj-at">En SBmedical (Miami)</p>
-              <h4 data-i18n="t50">Actualización automática en 12 tiendas</h4>
+              <h3 data-i18n="t50">Actualización automática en 12 tiendas</h3>
               <p class="proj-meta"><span data-i18n="t72">Backend y automatización</span> · <span>2020 – 2022</span></p>
               <p data-i18n="t58" class="desc">Tareas automáticas que mantienen al día los productos de las 12 tiendas online de la empresa, más herramientas web internas para administrarlas.</p>
               <p class="proj-tech">Python · MySQL · APIs</p>
@@ -1019,7 +1020,7 @@ Recibo::<span class="k">pdf</span>(<span class="f">$pagos</span>)-&gt;<span clas
     items.forEach(it => io.observe(it));
     list.after(nav);
   });
-  const relabelProj = () => projDots.forEach(([b, it], i) => b.setAttribute('aria-label', t('Ir al proyecto: ', 'Go to project: ') + it.querySelector('h4').textContent));
+  const relabelProj = () => projDots.forEach(([b, it], i) => b.setAttribute('aria-label', t('Ir al proyecto: ', 'Go to project: ') + it.querySelector('h3').textContent));
 
   // Header: se fusiona con los bordes de la pantalla al hacer scroll
   const header = document.querySelector('.header'); let ticking = false;
