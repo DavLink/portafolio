@@ -415,6 +415,10 @@ main:focus { outline: none; }
 .form [aria-invalid="true"]:focus { box-shadow: 0 0 0 1px var(--err); }
 .field-error { display: flex; gap: 6px; margin-top: 6px; color: var(--err); font-size: 14px; line-height: 20px; }
 .field-error[hidden] { display: none; }
+/* Sacudida corta al enviar con errores: solo transform, así la mueve la GPU */
+.field.shake { animation: field-shake .3s ease-out; }
+@keyframes field-shake { 25% { transform: translateX(-3px); } 50% { transform: translateX(3px); } 75% { transform: translateX(-1.5px); } }
+@media (prefers-reduced-motion: reduce) { .field.shake { animation: none; } }
 .field-error::before { content: "!"; flex: none; width: 16px; height: 16px; margin-top: 2px; border-radius: 50%; background: var(--err); color: var(--bg-3); font: 700 12px/16px sans-serif; text-align: center; }
 /* Teléfono con selector de país (intl-tel-input, se carga al acercarse al formulario).
    El desplegable y la lista a pantalla completa del celular se insertan en <body>: así no los recorta la sección
@@ -450,7 +454,17 @@ main:focus { outline: none; }
 .form-status::before { content: ""; position: absolute; left: 14px; top: 12px; width: 18px; height: 18px; border-radius: 50%; font: 700 12px/18px sans-serif; text-align: center; }
 .form-status[data-state="sending"]::before, .form-status[data-state="mailto"]::before { border: 2px solid var(--n300); width: 14px; height: 14px; }
 .form-status[data-state="ok"] { border-left-color: var(--p2-text); }
-.form-status[data-state="ok"]::before { content: "✓"; background: var(--p2-text); color: var(--bg-3); }
+/* Éxito: el aviso entra suave, el círculo aparece con un pequeño rebote, se dibuja el check y sale un anillo que se desvanece */
+.form-status[data-state="ok"] { animation: status-in .35s ease-out both; }
+.form-status[data-state="ok"]::before { background: var(--p2-text); box-shadow: 0 0 0 0 color-mix(in srgb, var(--p2-text) 45%, transparent);
+  animation: ok-pop .45s cubic-bezier(.34,1.56,.64,1) .1s both, ok-ring .7s ease-out .45s; }
+.form-status[data-state="ok"]::after { content: ""; position: absolute; left: 19px; top: 16px; width: 9px; height: 5px;
+  border: solid var(--bg-3); border-width: 0 0 2px 2px; transform: rotate(-45deg); animation: ok-draw .3s ease-out .4s both; }
+@keyframes status-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes ok-pop { from { transform: scale(0); } }
+@keyframes ok-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes ok-ring { to { box-shadow: 0 0 0 8px color-mix(in srgb, var(--p2-text) 0%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .form-status[data-state="ok"], .form-status[data-state="ok"]::before, .form-status[data-state="ok"]::after { animation: none; } }
 .form-status[data-state="error"] { border-left-color: var(--err); }
 .form-status[data-state="error"]::before { content: "!"; background: var(--err); color: var(--bg-3); }
 .form-status a { color: var(--p2-text); text-decoration: underline; text-underline-offset: 3px; }
@@ -1239,6 +1253,7 @@ Recibo::<span class="k">pdf</span>(<span class="f">$pagos</span>)-&gt;<span clas
   // La clave es pública por diseño: solo dirige los mensajes a mi correo. Si queda vacía, se usa mailto.
   const WEB3FORMS_KEY = '6fb639a1-3fe9-498f-9e8e-29060d04fcce';
   const form = document.getElementById('form'), formStatus = document.getElementById('form-status');
+  form.addEventListener('animationend', e => { if (e.animationName === 'field-shake') e.target.classList.remove('shake'); });
   const sendBtn = form.querySelector('.send'), sendES = sendBtn.innerHTML;
   // Selector de país del teléfono: se carga cuando el formulario se acerca a la pantalla.
   // El país por defecto sale de la IP (servicio de Cloudflare); si falla, del idioma del navegador.
@@ -1341,7 +1356,11 @@ Recibo::<span class="k">pdf</span>(<span class="f">$pagos</span>)-&gt;<span clas
     e.preventDefault();
     if (sending) return;
     const invalid = checkedFields.filter(el => !checkField(el));
-    if (invalid.length) { setStatus(null); invalid[0].focus(); return; }
+    if (invalid.length) {
+      setStatus(null);
+      invalid.forEach(el => { const f = el.closest('.field'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); });
+      invalid[0].focus(); return;
+    }
     const d = Object.fromEntries(new FormData(form));
     if (iti && d.phone.trim()) d.phone = iti.getNumber(window.intlTelInput.NUMBER_FORMAT.INTERNATIONAL) || d.phone;
     lastData = d; lastEmail = d.email.trim();
