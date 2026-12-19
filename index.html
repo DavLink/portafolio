@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark" data-palette="alt">
+<html lang="es" data-theme="dark" data-palette="ocean">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://davlink.github.io/portafolio/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#141119">
+<meta name="theme-color" content="#1a2223">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://davlink.github.io/portafolio/">
 <meta property="og:title" content="César Barrios · Desarrollador Full-Stack">
@@ -21,7 +21,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"César David Barrios","jobTitle":"Desarrollador Full-Stack","url":"https://davlink.github.io/portafolio/","image":"https://davlink.github.io/portafolio/og-image.jpg","address":{"@type":"PostalAddress","addressCountry":"VE"},"knowsAbout":["WordPress","WooCommerce","Magento 2","PHP","Laravel","Python","SAP","Salesforce"],"sameAs":["https://www.linkedin.com/in/cesardavid0694"]}
+{"@context":"https://schema.org","@type":"Person","name":"César David Barrios","jobTitle":"Desarrollador Full-Stack","url":"https://davlink.github.io/portafolio/","image":"https://davlink.github.io/portafolio/og-image.jpg","address":{"@type":"PostalAddress","addressCountry":"VE"},"knowsAbout":["WordPress","WooCommerce","Magento 2","PHP","Laravel","Python","SAP","Salesforce"],"sameAs":["https://www.linkedin.com/in/cesardavid0694","https://github.com/DavLink"]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +29,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
 <style>
-@property --angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
 :root, [data-theme="dark"] {
   /* Tres capas como en el claro: página más profunda, secciones un escalón arriba y tarjetas internas otro más */
   --bg: #17171b; --bg-1: #2b2b35; --bg-3: #23232b; --bg-6: #33333e;
@@ -77,19 +76,15 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .hover-up { transition: .3s ease-in-out; }
 .hover-up:hover { transform: translateY(-3px); }
 
-/* Borde con brillo que gira */
-.box-linear-animation { border: 1px solid transparent; border-radius: 8px;
-  background: linear-gradient(var(--bg-3), var(--bg-3)) padding-box, linear-gradient(var(--angle), var(--bg-3) 90%, var(--p2) 100%) border-box;
-  animation: rotate 12s linear infinite; animation-play-state: paused; box-shadow: var(--shadow); }
-.box-linear-animation.spin { animation-play-state: running; }
+/* Tarjetas principales y paneles */
 .panel { background: var(--bg-3); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); }
-@keyframes rotate { to { --angle: 360deg; } }
+.hero-panel { position: relative; border-color: color-mix(in srgb, var(--p2) 22%, var(--border)); }
 
-/* Fondo de números en la parte superior */
-.top-bg { position: absolute; top: 0; left: 0; right: 0; height: 471px; z-index: -1; pointer-events: none; opacity: .5;
-  -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
-[data-theme="dark"] .top-bg { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='120'%3E%3Cg font-family='monospace' font-size='12' fill='%23a8ff53' fill-opacity='.35'%3E%3Ctext x='6' y='14'%3E0 1 0  1  1 0 1 1  0  1 0 1 1 0  0 1  0%3C/text%3E%3Ctext x='40' y='58'%3E1  0  1 1 0 1  0 0 1  1   0 1 0 1%3C/text%3E%3Ctext x='14' y='102'%3E0 1 1  0 1  0 1 0  1 1 0   1 0 1 1%3C/text%3E%3C/g%3E%3C/svg%3E"); }
-[data-theme="light"] .top-bg { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='120'%3E%3Cg font-family='monospace' font-size='12' fill='%2362a92b' fill-opacity='.25'%3E%3Ctext x='6' y='14'%3E0 1 0  1  1 0 1 1  0  1 0 1 1 0  0 1  0%3C/text%3E%3Ctext x='40' y='58'%3E1  0  1 1 0 1  0 0 1  1   0 1 0 1%3C/text%3E%3Ctext x='14' y='102'%3E0 1 1  0 1  0 1 0  1 1 0   1 0 1 1%3C/text%3E%3C/g%3E%3C/svg%3E"); }
+/* Fondo sutil de cuadrícula en la parte superior */
+.top-bg { position: absolute; top: 0; left: 0; right: 0; height: 520px; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: linear-gradient(#000 35%, transparent); mask-image: linear-gradient(#000 35%, transparent); }
 
 /* ===== Header ===== */
 .header { position: fixed; top: 22px; left: 0; right: 0; z-index: 50; transition: top .4s cubic-bezier(.22,1,.36,1); }
@@ -173,19 +168,14 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .hex-img .initials { font-weight: 800; font-size: 150px; letter-spacing: -6px; color: #a8ff53; text-shadow: 0 10px 40px rgba(0,0,0,.35); }
 .hex-badge { position: absolute; left: 213px; bottom: -48px; width: 81px; height: 73px; clip-path: url(#hexClip); background: #62a92b; display: grid; place-items: center; color: #fff; }
 .hex-badge svg { width: 36px; height: 36px; }
-.greeting-row { display: flex; align-items: center; color: var(--code); font-weight: 500; }
-.hero-greeting { display: inline-block; min-height: 24px; color: var(--n0); font-weight: 500; font-size: 16px; white-space: nowrap; letter-spacing: .15em; border-right: .15em solid orange;
-  animation: blink-caret .75s step-end infinite; }
-@keyframes blink-caret { 0%, 100% { border-color: transparent; } 50% { border-color: orange; } }
-.hero h1 { color: var(--n0); font-size: 48px; line-height: 60px; font-weight: 700; margin: 24px 0 32px; }
+.hero-greeting { display: block; color: var(--p2-text); font: 500 15px/1.4 "DM Mono", monospace; letter-spacing: .04em; }
+.hero h1 { color: var(--n0); font-size: 48px; line-height: 58px; font-weight: 700; letter-spacing: -.02em; margin: 22px 0 24px; }
 .hero h1 .green { color: var(--p2); }
 [data-theme="light"] .hero h1 .green { color: #569b22; }
-.flicker { animation: flicker .8s infinite; }
-@keyframes flicker { 0% { color: transparent; } 50% { color: var(--n0); } 100% { color: transparent; } }
-.lead { color: var(--code); font-weight: 500; max-width: 634px; }
-.lead .w { color: var(--n0); }
-.lead .h { color: var(--hl); }
-.tech-row { display: flex; align-items: flex-end; margin-top: 52px; }
+.lead { color: var(--n250); font-size: 17px; line-height: 1.6; font-weight: 500; max-width: 610px; }
+.lead .w { color: var(--n200); }
+.lead .h { color: var(--n0); font-weight: 600; }
+.tech-row { display: flex; align-items: flex-end; margin-top: 44px; }
 .ticker { width: 360px; overflow: hidden; display: flex; }
 .ticker-track { display: flex; flex: 0 0 auto; min-width: 100%; animation: scroll 8s linear infinite; }
 .ticker:hover .ticker-track, .ticker:focus-within .ticker-track { animation-play-state: paused; }
@@ -194,9 +184,9 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .ticker li span { width: 60px; height: 60px; display: grid; place-items: center; background: var(--tile); border: 1px solid var(--border); border-radius: 8px; }
 .ticker li svg { width: 34px; height: 34px; }
 .tech-row .more { color: var(--n300); margin: 0 0 10px 14px; white-space: nowrap; }
-.dl-cv { display: inline-flex; align-items: center; gap: 14px; margin-top: 30px; color: var(--n300); font-weight: 700; padding: 17px 24px 17px 0; transition: color .2s; }
-.dl-cv svg { width: 20px; height: 20px; color: var(--p2); }
-.dl-cv:hover { color: var(--n0); }
+.dl-cv { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; color: var(--n0); font-weight: 600; padding: 12px 18px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-1); transition: border-color .2s, transform .2s, color .2s; }
+.dl-cv svg { width: 18px; height: 18px; color: var(--p2); }
+.dl-cv:hover { border-color: var(--p2); transform: translateY(-2px); }
 
 /* ===== Servicios ===== */
 .section { padding-top: 16px; }
@@ -395,11 +385,15 @@ main:focus { outline: none; }
 [data-theme="light"] { --p1-text: var(--p1); --p2-text: #3f7a12; }
 [data-palette="alt"] { --p1-text: #6fa0f2; --p2-text: var(--p2); }
 [data-theme="light"][data-palette="alt"] { --p1-text: #1a55b3; --p2-text: #1a55b3; }
+[data-palette="ocean"] { --p1-text: #6fb0d4; --p2-text: var(--p2); }
+[data-theme="light"][data-palette="ocean"] { --p1-text: #22668a; --p2-text: #22668a; }
 /* Colores del formulario: borde con contraste de al menos 3:1 y errores de al menos 4.5:1 en cada tema */
 :root, [data-theme="dark"] { --field-border: #75757c; --field-focus: var(--p2); --err: #ff8a8a; }
 [data-theme="light"] { --field-border: #858a84; --field-focus: #4f8f1f; --err: #c62828; }
 [data-palette="alt"] { --field-border: #766d8a; --field-focus: var(--p2); --err: #ff9b9b; }
 [data-theme="light"][data-palette="alt"] { --field-border: #8a7f9c; --field-focus: var(--p2); --err: #c62828; }
+[data-palette="ocean"] { --field-border: #6f8487; --field-focus: var(--p2); --err: #ff9b8f; }
+[data-theme="light"][data-palette="ocean"] { --field-border: #6f8487; --field-focus: var(--p2); --err: #b3261e; }
 .form input, .form textarea { width: 100%; height: 58px; background: var(--bg-3); border: 1px solid var(--field-border); border-radius: 8px; padding: 22px 12px 6px; color: var(--n0); font: 16px/24px "Urbanist", sans-serif; }
 .form textarea { height: 204px; padding-top: 30px; resize: vertical; display: block; }
 .form input:focus, .form textarea:focus { outline: none; border-color: var(--field-focus); box-shadow: 0 0 0 1px var(--field-focus); }
@@ -496,8 +490,6 @@ main:focus { outline: none; }
   --col-border: linear-gradient(180deg, #d0bcd5 0%, rgba(208,188,213,0) 100%);
   --grid: rgba(34,108,224,.08); --grid-strong: rgba(83,75,98,.14);
 }
-[data-palette="alt"] .top-bg { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='120'%3E%3Cg font-family='monospace' font-size='12' fill='%238fb3f5' fill-opacity='.35'%3E%3Ctext x='6' y='14'%3E0 1 0  1  1 0 1 1  0  1 0 1 1 0  0 1  0%3C/text%3E%3Ctext x='40' y='58'%3E1  0  1 1 0 1  0 0 1  1   0 1 0 1%3C/text%3E%3Ctext x='14' y='102'%3E0 1 1  0 1  0 1 0  1 1 0   1 0 1 1%3C/text%3E%3C/g%3E%3C/svg%3E"); }
-[data-theme="light"][data-palette="alt"] .top-bg { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='120'%3E%3Cg font-family='monospace' font-size='12' fill='%23226ce0' fill-opacity='.25'%3E%3Ctext x='6' y='14'%3E0 1 0  1  1 0 1 1  0  1 0 1 1 0  0 1  0%3C/text%3E%3Ctext x='40' y='58'%3E1  0  1 1 0 1  0 0 1  1   0 1 0 1%3C/text%3E%3Ctext x='14' y='102'%3E0 1 1  0 1  0 1 0  1 1 0   1 0 1 1%3C/text%3E%3C/g%3E%3C/svg%3E"); }
 [data-palette="alt"] .hex-badge { background: #226ce0; }
 [data-palette="alt"] .hex-img { --photo-bg-in: #7a6f8f; --photo-bg-out: #1f1a29; --photo-glow: #4f8cf0; }
 [data-palette="alt"] .lang-btn button.on, [data-palette="alt"] .skip { color: #1b1725; }
@@ -510,12 +502,51 @@ main:focus { outline: none; }
 [data-theme="light"][data-palette="alt"] .mock .s, [data-theme="light"][data-palette="alt"] .item .stack, [data-theme="light"][data-palette="alt"] .item a, [data-theme="light"][data-palette="alt"] .info-list li.title { color: #9b3fa8; }
 [data-theme="light"][data-palette="alt"] .proj-ctl button, [data-theme="light"][data-palette="alt"] .tool-label, [data-theme="light"][data-palette="alt"] .contact h2 { color: #1a55b3; }
 [data-theme="light"][data-palette="alt"] .footer .brand span { background: linear-gradient(-90deg, rgba(27,23,37,.45) 0%, #1b1725 100%); -webkit-background-clip: text; background-clip: text; }
-/* Paleta: colores de texto del tema activo, en un bloque centrado */
-.palette-bar { display: flex; width: max-content; margin: 4px auto 28px; padding: 0; border: 0; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px var(--border); cursor: pointer; transition: transform .2s, box-shadow .2s; }
-.palette-bar:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--border); }
-.palette-bar:focus-visible { outline: 2px solid var(--p2); outline-offset: 3px; }
-.palette-bar i { display: block; }
-.palette-bar i { width: 46px; height: 46px; }
+/* ===== Paleta océano (principal) =====
+   Base: #253031 · #315659 · #2978a0 · #bca878 · #c6e0ff; el resto son claroscuros de esos mismos tonos */
+[data-palette="ocean"] {
+  --bg: #1a2223; --bg-1: #253031; --bg-3: #202a2b; --bg-6: #2c393a;
+  --border: #35494b; --tile: #253031;
+  --n0: #f2f8ff; --n100: #e2eefc; --n200: #c6d3dc; --n250: #a8b8bf; --n300: #93a5a9; --n400: #6f8487; --muted: #93a5a9; --n500: #56696b; --n600: #3a4c4e;
+  --p1: #2978a0; --p2: #c6e0ff; --hl: #bca878; --code: #bca878; --arrow-bg: #bca878;
+  --nav: #1f2829; --nav-btn: #283435; --nav-link: rgba(242,248,255,.55);
+  --linear-1: linear-gradient(90deg, #22668a 0%, #2978a0 100%);
+  --linear-3: linear-gradient(-180deg, #3f5557 0%, transparent 100%);
+  --col-border: linear-gradient(180deg, #3f5557 0%, rgba(63,85,87,0) 100%);
+  --grid: rgba(198,224,255,.04); --grid-strong: rgba(198,224,255,.06);
+}
+[data-theme="light"][data-palette="ocean"] {
+  /* Tres capas: página azul hielo muy suave, secciones blancas y tarjetas con un tinte leve */
+  --bg: #eef4f8; --bg-1: #f5f9fb; --bg-3: #ffffff; --bg-6: #eef5fd;
+  --border: #c6d6dc; --tile: #f5f9fb;
+  --n0: #1b2526; --n100: #253031; --n200: #3f5557; --n250: #3f5557; --n300: #4a5f61; --n400: #5b6f71; --muted: #3f5557; --n500: #6f8487; --n600: #93a5a9;
+  --p1: #2978a0; --p2: #22668a; --hl: #7a6532; --code: #7a6532; --arrow-bg: #c6e0ff;
+  --nav: #253031; --nav-btn: #315659; --nav-link: rgba(255,255,255,.62);
+  --linear-3: linear-gradient(-180deg, #dbe6ec 0%, rgba(219,230,236,.31) 31%, rgba(219,230,236,0) 100%);
+  --col-border: linear-gradient(180deg, #c6d6dc 0%, rgba(198,214,220,0) 100%);
+  --grid: rgba(41,120,160,.07); --grid-strong: rgba(49,86,89,.12);
+}
+[data-palette="ocean"] .hex-badge { background: #2978a0; }
+[data-palette="ocean"] .hex-img { --photo-bg-in: #315659; --photo-bg-out: #172021; --photo-glow: #5aa3c8; }
+[data-palette="ocean"] .lang-btn button.on, [data-palette="ocean"] .skip { color: #253031; }
+[data-theme="light"][data-palette="ocean"] .lang-btn button.on, [data-theme="light"][data-palette="ocean"] .skip { color: #ffffff; }
+[data-palette="ocean"] .mock .s, [data-palette="ocean"] .info-list li.title, [data-palette="ocean"] .item .stack, [data-palette="ocean"] .item a { color: #bca878; }
+[data-palette="ocean"] .item { background: linear-gradient(var(--bg-1), var(--bg-1)) padding-box, linear-gradient(-180deg, #2978a0 0%, transparent 100%) border-box; }
+[data-theme="light"][data-palette="ocean"] .navbar { border-color: #253031; }
+[data-theme="light"][data-palette="ocean"] .navbar .brand svg { color: #c6e0ff; }
+[data-theme="light"][data-palette="ocean"] .hero h1 .green { color: #22668a; }
+[data-theme="light"][data-palette="ocean"] .mock .s, [data-theme="light"][data-palette="ocean"] .item .stack, [data-theme="light"][data-palette="ocean"] .item a, [data-theme="light"][data-palette="ocean"] .info-list li.title { color: #7a6532; }
+[data-theme="light"][data-palette="ocean"] .proj-ctl button, [data-theme="light"][data-palette="ocean"] .tool-label, [data-theme="light"][data-palette="ocean"] .contact h2 { color: #22668a; }
+[data-theme="light"][data-palette="ocean"] .footer .brand span { background: linear-gradient(-90deg, rgba(37,48,49,.45) 0%, #253031 100%); -webkit-background-clip: text; background-clip: text; }
+/* Selector de paleta en el footer: muestras de color con etiqueta visible para indicar que es interactivo */
+.palette-btn { display: inline-flex; flex-direction: column; align-items: center; gap: 10px; margin: 4px auto 28px; padding: 0; border: 0; background: none; cursor: pointer; transition: transform .2s; }
+.palette-btn:hover { transform: translateY(-2px); }
+.palette-btn:hover .palette-label { color: var(--n0); }
+.palette-btn:hover .palette-bar { box-shadow: 0 0 0 1px var(--p2); }
+.palette-btn:focus-visible { outline: 2px solid var(--p2); outline-offset: 6px; border-radius: 12px; }
+.palette-bar { display: flex; width: max-content; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px var(--border); transition: box-shadow .2s; }
+.palette-bar i { display: block; width: 40px; height: 28px; }
+.palette-label { font: 500 12px/1.2 "DM Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); transition: color .2s; }
 .palette-bar i:nth-child(1) { background: #ffffff; } .palette-bar i:nth-child(2) { background: #bcbcbe; } .palette-bar i:nth-child(3) { background: #a3a3a8; }
 .palette-bar i:nth-child(4) { background: #8f8f92; } .palette-bar i:nth-child(5) { background: #a8ff53; } .palette-bar i:nth-child(6) { background: #f778ba; }
 .palette-bar i:nth-child(7) { background: #6e4ef2; }
@@ -526,7 +557,11 @@ main:focus { outline: none; }
 [data-palette="alt"] .palette-bar i:nth-child(3) { background: #a499b3; } [data-palette="alt"] .palette-bar i:nth-child(4) { background: #d0bcd5; }
 [data-palette="alt"] .palette-bar i:nth-child(5) { background: #ebe3ee; } [data-palette="alt"] .palette-bar i:nth-child(6) { background: #8fb3f5; }
 [data-palette="alt"] .palette-bar i:nth-child(7) { background: #226ce0; }
-@media (max-width: 767.98px) { .palette-bar i { width: 36px; height: 36px; } }
+[data-palette="ocean"] .palette-bar i:nth-child(1) { background: #253031; } [data-palette="ocean"] .palette-bar i:nth-child(2) { background: #315659; }
+[data-palette="ocean"] .palette-bar i:nth-child(3) { background: #2978a0; } [data-palette="ocean"] .palette-bar i:nth-child(4) { background: #bca878; }
+[data-palette="ocean"] .palette-bar i:nth-child(5) { background: #c6e0ff; } [data-palette="ocean"] .palette-bar i:nth-child(6) { background: #a8b8bf; }
+[data-palette="ocean"] .palette-bar i:nth-child(7) { background: #f2f8ff; }
+@media (max-width: 767.98px) { .palette-bar i { width: 32px; height: 24px; } }
 
 /* ===== Responsive ===== */
 @media (max-width: 1199px) {
@@ -568,9 +603,8 @@ main:focus { outline: none; }
   .hex-wrap { width: 300px; height: 270px; }
   .hex-img .initials { font-size: 96px; }
   .hex-badge { left: 110px; bottom: -40px; width: 70px; height: 63px; }
-  .hero h1 { font-size: 36px; line-height: 48px; }
-  .hero-greeting, .flicker, .ticker-track { animation: none !important; }
-  .hero-greeting { border-right-color: transparent; }
+  .hero h1 { font-size: 36px; line-height: 46px; }
+  .ticker-track { animation: none !important; }
   .ticker { width: 220px; }
   /* Servicios compactos en móvil */
   .services { padding-top: 34px; padding-bottom: 36px; }
@@ -617,7 +651,7 @@ main:focus { outline: none; }
   #next svg { width: 23.1px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .box-linear-animation, .hero-greeting, .flicker, .ticker-track, .heading-like, .img-custom-anim-top.in { animation: none !important; opacity: 1; }
+  .ticker-track, .heading-like, .img-custom-anim-top.in { animation: none !important; opacity: 1; }
   .proj-track, .slide, .slide > * { transition: none; }
   .header, .header .container, .navbar { transition: none; }
   .tech + .tech::before { animation: none; }
@@ -646,10 +680,17 @@ main:focus { outline: none; }
   #contacto { contain-intrinsic-size: auto 1080px; }
   .footer { contain-intrinsic-size: auto 270px; }
 }
+/* Sin degradados: botones, bordes y textos en colores planos */
+.btn-gradient { background: var(--p1); }
+.col { background: var(--bg-3); border: 1px solid var(--border); }
+.item, [data-palette] .item { background: var(--bg-1); border-color: var(--border); }
+.brand span, .footer .brand span, [data-theme] .footer .brand span, [data-theme] .heading-like span, .heading-like span { background: none; -webkit-background-clip: border-box; background-clip: border-box; }
+.brand span, [data-theme] .footer .brand span { color: var(--n0); }
+.heading-like span, [data-theme] .heading-like span { color: var(--border); }
 </style>
 </head>
 <body>
-<a class="skip" href="#contenido">Saltar al contenido</a>
+<a data-i18n="skip" class="skip" href="#contenido">Saltar al contenido</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <clipPath id="hexClip" clipPathUnits="objectBoundingBox"><path d="M0.337,0 L0.663,0 Q0.703,0 0.7238,0.035 L0.9644,0.44 Q1,0.5 0.9644,0.56 L0.7238,0.965 Q0.703,1 0.663,1 L0.337,1 Q0.297,1 0.2762,0.965 L0.0356,0.56 Q0,0.5 0.0356,0.44 L0.2762,0.035 Q0.297,0 0.337,0 Z"/></clipPath>
@@ -674,6 +715,7 @@ main:focus { outline: none; }
     <div class="oc-item"><span data-i18n="t5">Redes</span>
       <div class="oc-social">
         <a href="https://www.linkedin.com/in/cesardavid0694" target="_blank" rel="noopener" aria-label="LinkedIn (se abre en una pestaña nueva)"><svg aria-hidden="true" focusable="false"><use href="icons.svg#b-linkedin"/></svg></a>
+        <a href="https://github.com/DavLink" target="_blank" rel="noopener" aria-label="GitHub (se abre en una pestaña nueva)"><svg aria-hidden="true" focusable="false"><use href="icons.svg#b-github"/></svg></a>
         <a href="https://wa.me/584126667037" target="_blank" rel="noopener" aria-label="WhatsApp (se abre en una pestaña nueva)"><svg aria-hidden="true" focusable="false"><use href="icons.svg#b-whatsapp"/></svg></a>
       </div>
     </div>
@@ -695,6 +737,7 @@ main:focus { outline: none; }
       </ul>
       <div class="nav-social">
         <a href="https://www.linkedin.com/in/cesardavid0694" target="_blank" rel="noopener" aria-label="LinkedIn (se abre en una pestaña nueva)"><svg aria-hidden="true" focusable="false"><use href="icons.svg#b-linkedin"/></svg></a>
+        <a href="https://github.com/DavLink" target="_blank" rel="noopener" aria-label="GitHub (se abre en una pestaña nueva)"><svg aria-hidden="true" focusable="false"><use href="icons.svg#b-github"/></svg></a>
         <a href="https://wa.me/584126667037" target="_blank" rel="noopener" aria-label="WhatsApp (se abre en una pestaña nueva)"><svg aria-hidden="true" focusable="false"><use href="icons.svg#b-whatsapp"/></svg></a>
       </div>
       <div class="lang-btn" id="langBtn" role="group" aria-label="Idioma"><button type="button" data-l="es" lang="es">ES<span class="sr"> · Español</span></button><button type="button" data-l="en" lang="en">EN<span class="sr"> · English</span></button></div>
@@ -707,7 +750,7 @@ main:focus { outline: none; }
   <!-- ===== Hero ===== -->
   <section class="hero" id="inicio">
     <div class="container">
-      <div class="hero-card box-linear-animation">
+      <div class="hero-card panel hero-panel">
         <div class="hex-wrap">
           <div class="hex-img">
             <img src="foto-confondo.webp" srcset="foto-confondo-720.webp 720w, foto-confondo.webp 864w" sizes="(max-width: 1199px) 90vw, 548px" alt="Foto de César Barrios" width="864" height="778" decoding="async" fetchpriority="high">
@@ -715,9 +758,9 @@ main:focus { outline: none; }
           <div class="hex-badge" aria-hidden="true"><svg aria-hidden="true" focusable="false"><use href="icons.svg#i-code"/></svg></div>
         </div>
         <div>
-          <div class="greeting-row"><span aria-hidden="true">&lt;span&gt;</span><span class="hero-greeting" id="greeting" data-text="Hola, soy César" aria-hidden="true">Hola, soy César</span><span data-i18n="t12" class="sr">Hola, soy César</span><span aria-hidden="true">&lt;/span&gt;</span></div>
-          <h1 data-i18n="t13">Desarrollador <span class="green"><span aria-hidden="true">{</span>Full-Stack<span aria-hidden="true">}</span></span><br>WordPress &amp; Magento<span class="flicker" aria-hidden="true">_</span></h1>
-          <p data-i18n="t14" class="lead"><span aria-hidden="true">&lt;p&gt;</span><span class="w">Con experiencia en tecnologías como </span><span class="h">WordPress</span><span class="w">, </span><span class="h">WooCommerce</span><span class="w">, </span><span class="h">Magento 2</span><span class="w">, </span><span class="h">PHP/Laravel</span><span class="w"> y </span><span class="h">Python</span><span class="w">. Más de 6 años construyendo tiendas, integraciones y automatizaciones para más de 30 empresas de Chile, Costa Rica y EE. UU.</span><span aria-hidden="true">&lt;/p&gt;</span></p>
+          <span data-i18n="t12" class="hero-greeting">Hola, soy César</span>
+          <h1 data-i18n="t13">Desarrollador <span class="green">Full-Stack</span><br>WordPress &amp; Magento</h1>
+          <p data-i18n="t14" class="lead"><span class="w">Especializado en </span><span class="h">WordPress</span><span class="w">, </span><span class="h">WooCommerce</span><span class="w">, </span><span class="h">Magento 2</span><span class="w">, </span><span class="h">PHP/Laravel</span><span class="w"> y </span><span class="h">Python</span><span class="w">. Más de 6 años construyendo tiendas, integraciones y automatizaciones para más de 30 empresas de Chile, Costa Rica y EE. UU.</span></p>
           <div class="tech-row">
             <div class="ticker">
               <ul class="ticker-track" aria-label="Tecnologías principales">
@@ -739,7 +782,7 @@ main:focus { outline: none; }
             </div>
             <span data-i18n="t15" class="more" aria-hidden="true">...y más</span>
           </div>
-          <a data-i18n="t16" class="dl-cv" href="cv/CV_CesarBarrios_ES.pdf" download><svg aria-hidden="true" focusable="false"><use href="icons.svg#i-down"/></svg><span aria-hidden="true">[ </span>Descargar mi CV<span class="sr"> (PDF)</span><span aria-hidden="true"> ]</span></a>
+          <a data-i18n="t16" class="dl-cv" href="cv/CV_CesarBarrios_ES.pdf" target="_blank" rel="noopener">Ver mi CV<span class="sr"> (PDF, se abre en una pestaña nueva)</span><svg aria-hidden="true" focusable="false"><use href="icons.svg#i-arrow"/></svg></a>
         </div>
       </div>
     </div>
@@ -925,7 +968,7 @@ Recibo::<span class="k">pdf</span>(<span class="f">$pagos</span>)-&gt;<span clas
         <h2 data-i18n="t93">Dónde he trabajado</h2>
         <p data-i18n="t94">Desde 2020 trabajo en remoto con equipos de otros países.</p>
       </div>
-      <a data-i18n="t95" class="btn-gradient cv-btn" href="cv/CV_CesarBarrios_ES.pdf" download>Descargar mi CV<span class="sr"> (PDF)</span> <svg aria-hidden="true" focusable="false"><use href="icons.svg#i-down"/></svg></a>
+      <a data-i18n="t95" class="btn-gradient cv-btn" href="cv/CV_CesarBarrios_ES.pdf" target="_blank" rel="noopener">Ver mi CV<span class="sr"> (PDF, se abre en una pestaña nueva)</span> <svg aria-hidden="true" focusable="false"><use href="icons.svg#i-arrow"/></svg></a>
     </div>
     <div class="cols">
       <div class="col">
@@ -948,7 +991,7 @@ Recibo::<span class="k">pdf</span>(<span class="f">$pagos</span>)-&gt;<span clas
           </div>
           <div class="item">
             <span class="date">2020</span>
-            <h4 data-i18n="t107">QA Tester Junior en ABC Hosting (Polonia)</h4>
+            <h4 data-i18n="t107">QA Tester en ABC Hosting (Polonia)</h4>
             <p data-i18n="t118">Pruebas manuales de sitios web y aplicaciones de escritorio, soporte técnico a usuarios y corrección de incidencias de HTML/CSS y contenido.</p>
             <p data-i18n="t121" class="stack">QA · HTML · CSS · Soporte</p>
           </div>
@@ -961,7 +1004,7 @@ Recibo::<span class="k">pdf</span>(<span class="f">$pagos</span>)-&gt;<span clas
             <div class="tool-groups"><div class="tool-group"><h5 class="tool-label" data-i18n="tg1">Lenguajes y frontend</h5><div class="pills"><span>PHP 8</span><span>Python</span><span>JavaScript</span><span>C#</span><span>C++</span><span>.NET</span><span>Laravel</span><span>jQuery</span><span>HTML5</span><span>CSS3</span><span>Tailwind CSS</span><span>Sass</span><span>Twig</span><span>Bootstrap</span></div></div><div class="tool-group"><h5 class="tool-label" data-i18n="tg2">E-commerce y plataformas</h5><div class="pills"><span>WooCommerce</span><span>ACF Pro</span><span>Gravity Forms</span><span>Magento 2</span><span>Shopify</span><span>PrestaShop</span><span>VTEX</span><span>Open edX (Tutor)</span><span>Mercado Pago</span><span>Fintoc</span></div></div><div class="tool-group"><h5 class="tool-label" data-i18n="tg3">Integraciones y cloud</h5><div class="pills"><span data-i18n="tg-api">API REST</span><span>SOAP</span><span>MySQL</span><span>Postman</span><span>Zoho CRM</span><span>Zapier</span><span>AWS S3 / CloudFront</span><span>Azure</span><span>Linux / SSH</span></div></div><div class="tool-group"><h5 class="tool-label" data-i18n="tg4">Calidad, analítica y equipo</h5><div class="pills"><span>Playwright</span><span>WPScan</span><span>reCAPTCHA Enterprise</span><span>Google Tag Manager</span><span>GA4</span><span>Hotjar</span><span>Clarity</span><span>GitHub</span><span>Bitbucket</span><span>Jira Service Management</span><span>Redmine</span><span>Slack</span><span>Figma</span><span>Claude Code</span><span>Cursor</span><span>GitHub Copilot</span></div></div></div>
           </div>
           <div class="item"><span class="date">2014 - 2020</span><h4 data-i18n="t102">Ingeniero de Sistemas · Universidad de Los Andes</h4></div>
-          <div class="item"><h4 data-i18n="t103">Idiomas</h4><p data-i18n="t119">Español nativo · Inglés avanzado (CEVAM 2019, <a href="https://cert.efset.org/MCwwjN" target="_blank" rel="noopener">certificado EF SET 2023<span data-i18n="t132" class="sr"> (se abre en una pestaña nueva)</span></a>).</p></div>
+          <div class="item"><h4 data-i18n="t103">Idiomas</h4><p data-i18n="t119">Español nativo · Inglés avanzado — C2 (72/100) (<a href="https://cert.efset.org/MCwwjN" target="_blank" rel="noopener">certificado EF SET 2023<span data-i18n="t132" class="sr"> (se abre en una pestaña nueva)</span></a>, CEVAM 2019).</p></div>
         </div>
       </div>
     </div>
@@ -990,6 +1033,7 @@ Recibo::<span class="k">pdf</span>(<span class="f">$pagos</span>)-&gt;<span clas
         <li><a href="https://wa.me/584126667037" target="_blank" rel="noopener"><span class="ib"><svg aria-hidden="true" focusable="false"><use href="icons.svg#b-whatsapp"/></svg></span><span><small data-i18n="t129">Teléfono / WhatsApp</small><strong>+58 412 666 7037</strong></span><span data-i18n="t132" class="sr"> (se abre en una pestaña nueva)</span></a></li>
         <li><a href="mailto:davega066@gmail.com"><span class="ib"><svg aria-hidden="true" focusable="false"><use href="icons.svg#i-mail"/></svg></span><span><small data-i18n="t130">Correo</small><strong>davega066@gmail.com</strong></span></a></li>
         <li><a href="https://www.linkedin.com/in/cesardavid0694" target="_blank" rel="noopener"><span class="ib"><svg aria-hidden="true" focusable="false"><use href="icons.svg#b-linkedin"/></svg></span><span><small>LinkedIn</small><strong>cesardavid0694</strong></span><span data-i18n="t132" class="sr"> (se abre en una pestaña nueva)</span></a></li>
+        <li><a href="https://github.com/DavLink" target="_blank" rel="noopener"><span class="ib"><svg aria-hidden="true" focusable="false"><use href="icons.svg#b-github"/></svg></span><span><small>GitHub</small><strong>DavLink</strong></span><span data-i18n="t132" class="sr"> (se abre en una pestaña nueva)</span></a></li>
         <li><div><span class="ib"><svg aria-hidden="true" focusable="false"><use href="icons.svg#i-pin"/></svg></span><span><small data-i18n="t131">Ubicación</small><strong>Zulia, Venezuela</strong></span></div></li>
       </ul>
     </div>
@@ -1000,11 +1044,12 @@ Recibo::<span class="k">pdf</span>(<span class="f">$pagos</span>)-&gt;<span clas
   <a class="brand" href="#inicio"><svg aria-hidden="true" focusable="false"><use href="icons.svg#i-code"/></svg><span>César Barrios</span></a>
   <div class="f-social">
     <a href="https://www.linkedin.com/in/cesardavid0694" target="_blank" rel="noopener" aria-label="LinkedIn (se abre en una pestaña nueva)"><svg aria-hidden="true" focusable="false"><use href="icons.svg#b-linkedin"/></svg></a>
+    <a href="https://github.com/DavLink" target="_blank" rel="noopener" aria-label="GitHub (se abre en una pestaña nueva)"><svg aria-hidden="true" focusable="false"><use href="icons.svg#b-github"/></svg></a>
     <a href="https://wa.me/584126667037" target="_blank" rel="noopener" aria-label="WhatsApp (se abre en una pestaña nueva)"><svg aria-hidden="true" focusable="false"><use href="icons.svg#b-whatsapp"/></svg></a>
   </div>
   <nav aria-label="Pie de página"><a data-i18n="t6" href="#inicio">Sobre mí</a><a data-i18n="t8" href="#servicios">Servicios</a><a data-i18n="t9" href="#proyectos">Proyectos</a><a data-i18n="t7" href="#experiencia">Experiencia</a><a data-i18n="t10" href="#contacto">Contacto</a></nav>
   <p>© <span id="year">2026</span> César D. Barrios</p>
-  <button type="button" class="palette-bar" id="paletteBtn" aria-pressed="false" aria-label="Cambiar a la paleta verde y morada"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
+  <button type="button" class="palette-btn" id="paletteBtn" aria-label="Cambiar a la paleta lila y azul"><span class="palette-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span data-i18n="pal" class="palette-label">Cambiar paleta</span></button>
 </footer>
 
 <script>
@@ -1024,17 +1069,14 @@ Recibo::<span class="k">pdf</span>(<span class="f">$pagos</span>)-&gt;<span clas
   });
   // Paleta alternativa: clic en la paleta del footer (tampoco se guarda nada)
   const palBtn = document.getElementById('paletteBtn');
-  const palLabel = () => { const on = root.getAttribute('data-palette') !== 'alt'; palBtn.setAttribute('aria-pressed', String(on)); palBtn.setAttribute('aria-label', on ? t('Volver a la paleta lila y azul', 'Back to the lilac and blue palette') : t('Cambiar a la paleta verde y morada', 'Switch to the green and purple palette')); };
-  palBtn.addEventListener('click', () => { if (root.getAttribute('data-palette') === 'alt') root.removeAttribute('data-palette'); else root.setAttribute('data-palette', 'alt'); palLabel(); });
+  // Ciclo de paletas: océano (principal) → lila y azul → verde y morada
+  const PALS = ['ocean', 'alt', ''];
+  const PAL_NAME = { ocean: ['océano', 'ocean'], alt: ['lila y azul', 'lilac and blue'], '': ['verde y morada', 'green and purple'] };
+  const curPal = () => root.getAttribute('data-palette') || '';
+  const nextPal = () => PALS[(PALS.indexOf(curPal()) + 1) % PALS.length];
+  const palLabel = () => { const n = PAL_NAME[nextPal()]; palBtn.setAttribute('aria-label', t('Cambiar a la paleta ' + n[0], 'Switch to the ' + n[1] + ' palette')); };
+  palBtn.addEventListener('click', () => { const n = nextPal(); if (n) root.setAttribute('data-palette', n); else root.removeAttribute('data-palette'); palLabel(); });
   const themeLabel = () => themeBtn.setAttribute('aria-label', root.getAttribute('data-theme') === 'light' ? t('Cambiar a tema oscuro', 'Switch to dark theme') : t('Cambiar a tema claro', 'Switch to light theme'));
-
-  // Saludo con efecto de máquina de escribir
-  const greet = document.getElementById('greeting');
-  if (!reduced && innerWidth >= 768) {
-    let n = 0;
-    greet.textContent = '';
-    const iv = setInterval(() => { const txt = greet.dataset.text; greet.textContent = txt.slice(0, ++n); if (n >= txt.length) clearInterval(iv); }, 3500 / 40);
-  }
 
   // Panel lateral
   const oc = document.getElementById('offcanvas'), ov = document.getElementById('overlay'), burger = document.getElementById('burger');
@@ -1319,8 +1361,8 @@ Recibo::<span class="k">pdf</span>(<span class="f">$pagos</span>)-&gt;<span clas
   document.getElementById('year').textContent = new Date().getFullYear();
 
   // Idioma: español por defecto; inglés con el selector o con ?lang=en en la URL
-  const EN = {"t0": "Get in touch", "t1": "I enjoy connecting with people and building interesting projects. Whether it's an initiative from scratch, a tough technical challenge or finding a solution. If you have an idea or a site that needs help, write to me.", "t2": "Phone / WhatsApp", "t3": "Email", "t4": "Location", "t5": "Social", "t6": "About me", "t7": "Experience", "t8": "Services", "t9": "Projects", "t10": "Contact", "t11": "About me", "t12": "Hi, I'm César", "t13": "<span class=\"green\"><span aria-hidden=\"true\">{</span>Full-Stack<span aria-hidden=\"true\">}</span></span> Developer<br>WordPress &amp; Magento<span class=\"flicker\" aria-hidden=\"true\">_</span>", "t14": "<span aria-hidden=\"true\">&lt;p&gt;</span><span class=\"w\">Experienced in technologies like </span><span class=\"h\">WordPress</span><span class=\"w\">, </span><span class=\"h\">WooCommerce</span><span class=\"w\">, </span><span class=\"h\">Magento 2</span><span class=\"w\">, </span><span class=\"h\">PHP/Laravel</span><span class=\"w\"> and </span><span class=\"h\">Python</span><span class=\"w\">. Over 6 years building stores, integrations and automations for 30+ companies in Chile, Costa Rica and the USA.</span><span aria-hidden=\"true\">&lt;/p&gt;</span>", "t15": "...and more", "t16": "<svg aria-hidden=\"true\" focusable=\"false\"><use href=\"icons.svg#i-down\"/></svg><span aria-hidden=\"true\">[ </span>Download my CV<span class=\"sr\"> (PDF)</span><span aria-hidden=\"true\"> ]</span>", "t19": "<span class=\"sr\">Over 10 </span>Enterprise systems integrated", "t21": "Services", "t22": "Tailor-made solutions <span class=\"soft\">for your <br>store and website</span>", "t23": "WordPress and WooCommerce", "t24": "Enterprise integrations", "t25": "Data automation", "t26": "Security and performance", "t27": "Maintenance and support", "t28": "I build custom plugins, adjust the checkout and connect the store to <span>shipping companies</span> and <span>payment providers</span>. I also build campaign <span>landing pages</span> and automate product uploads.", "t29": "I build <span>custom modules</span> and adapt the checkout, the admin panel and the store templates. I also set up <span>scheduled tasks</span>, like updating products or sending emails.", "t30": "I connect your site to the systems your company already uses, like your <span>ERP</span>, <span>CRM</span> or invoicing, so orders, customers and stock update <span>without copying data by hand</span>.", "t31": "I write <span>Python</span> scripts that collect information from other sites, like prices or supplier catalogs, and clean it up to <span>load into your store</span>.", "t32": "I clean up sites infected with <span>malware</span>, protect forms from spam and check plugins for security flaws. I also fix errors that make a site <span>slow or hard to use</span>.", "t33": "I maintain sites on WordPress, Magento, Shopify and other platforms: I update them, <span>prevent failures</span> and fix issues. I also set up <span>Google Analytics</span> to track visits and sales.", "t34": "Have a <span class=\"w\">new project</span> or a site that needs help?<br>Tell me your idea. <a href=\"#contacto\">Get in touch!</a>", "t35": "Projects", "t36": "Some of my projects", "t37": "Use the left and right arrow keys to switch projects.", "t38": "Project details", "t39": "Company", "t40": "Type", "t41": "Technologies", "t42": "Period", "t43": "Wine e-commerce integrated with SAP", "t44": "Customer portal for a car-financing company", "t45": "Leads and spec sheets for a car brand", "t46": "Web security and bot protection", "t47": "Online course platform", "t48": "Custom Magento 2 modules", "t49": "Supplier and competitor scraping", "t50": "Automatic updates across 12 stores", "t51": "A winery's online store connected to SAP: orders, customers and stock sync automatically. I added referral-program coupons and campaign landing pages, and cut JavaScript errors by 99%.", "t52": "A portal where customers of a car-financing company check their loans, payments and history and download PDF receipts, with data pulled straight from the core banking system. I also synced their spare-parts catalog.", "t53": "A quote form that sends every lead to Salesforce, a manager for PDF spec sheets and lead reports for the sales team. I supported the launch of the new site in Chile and Argentina.", "t54": "Bot protection for forms with reCAPTCHA Enterprise, fixes for 14 vulnerabilities found in a security audit of a B2B portal, and recovery of a site after its server was hacked.", "t55": "An Open edX course platform connected to a WooCommerce store: buying a course enrolls the student automatically. Plus diplomas and certificates, per-institution coupons and per-course surveys.", "t56": "Custom modules for a US medical supply store: checkout changes, automated customer emails, admin panel tools and scheduled jobs. I also improved performance and accessibility.", "t57": "Scripts that collect prices and catalogs from suppliers and competitors and turn them into a consistent format, ready to use. I migrated the project from Selenium to Playwright.", "t58": "Automated jobs that keep products up to date across the company's 12 online stores, plus internal web tools to manage them.", "t59": "Viña Santa Rita · via Forma/MoovMediaGroup", "t60": "E-commerce and ERP integration", "t61": "AgeCapital and Veinsa (Costa Rica) · via Forma/MoovMediaGroup", "t62": "Financial integration", "t63": "PHP · MySQL · REST APIs · Quickbase · Azure", "t64": "MG Motor Chile and Argentina · via Forma/MoovMediaGroup", "t65": "Corporate website and CRM", "t66": "Sinergia and Ventus · via Forma/MoovMediaGroup", "t67": "Web security", "t68": "Avanxa · via Forma/MoovMediaGroup", "t69": "E-learning and e-commerce", "t70": "SBmedical (Miami, USA)", "t71": "Data automation", "t72": "Backend and automation", "t73": "Form", "t74": "Spec sheets on S3", "t75": "reCAPTCHA · score", "t76": "Send or block", "t77": "Certificate", "t78": "Suppliers", "t79": "Catalog", "t80": "12 stores", "t81": "orders", "t82": "hourly", "t83": "websites", "t84": "extraction", "t85": "normalizes", "t86": "catalog", "t87": "single source", "t88": "scheduled jobs", "t89": "updated", "t90": "Custom module on the checkout flow", "t91": "Per-store changes, sent via API", "t92": "Migrated from <span class=\"was\"><svg aria-hidden=\"true\" focusable=\"false\" style=\"color:#43b02a\"><use href=\"icons.svg#b-selenium\"/></svg>Selenium</span> to Playwright", "t93": "Where I've worked", "t94": "Since 2020 I've worked remotely with teams in other countries.", "t95": "Download my resume<span class=\"sr\"> (PDF)</span> <svg aria-hidden=\"true\" focusable=\"false\"><use href=\"icons.svg#i-down\"/></svg>", "t96": "<svg aria-hidden=\"true\" focusable=\"false\"><use href=\"icons.svg#i-cap\"/></svg>Skills and education", "t97": "<svg aria-hidden=\"true\" focusable=\"false\"><use href=\"icons.svg#i-user\"/></svg>Experience", "t102": "Systems Engineer · Universidad de Los Andes", "t103": "Languages", "t104": "Tools", "t105": "Full-Stack Developer at Forma, a digital agency of MoovMediaGroup (Chile)", "t106": "Magento 2 and Python Backend Developer at SBmedical (Miami)", "t107": "Junior QA Tester at ABC Hosting (Poland)", "t113": "I build and support websites and online stores for 30+ clients in retail, wine, automotive, financing, education, real estate and energy, and connect them to systems like SAP, Salesforce, Abanks, Quickbase, PlanOK, Mobysuite and Zoho.", "t114": "Since 2023 I have been the team's go-to person for technical questions: I assign tickets, estimate requests with account managers, help new developers get started and take over when the team lead is out.", "t115": "I cleaned up sites infected with malware, ran security audits and protected forms from bots with reCAPTCHA Enterprise. On two WooCommerce stores I got rid of almost all JavaScript errors.", "t116": "Custom Magento 2 modules: checkout, transactional emails, admin tables, events and cronjobs, with performance, UX and accessibility improvements.", "t117": "Automatic product updates across the company's 12 stores and supplier and competitor scraping, including a migration from Selenium to Playwright.", "t118": "Manual testing of websites and desktop applications, technical support for users and fixes for HTML/CSS and content issues.", "t119": "Native Spanish · Advanced English (CEVAM 2019, <a href=\"https://cert.efset.org/MCwwjN\" target=\"_blank\" rel=\"noopener\">EF SET 2023 certificate<span class=\"sr\"> (opens in a new tab)</span></a>).", "t120": "2022 - Present", "t121": "QA · HTML · CSS · Support", "t122": "Contact me", "t123": "Your name", "t124": "Phone or WhatsApp (optional)", "t125": "Email", "t126": "Subject (optional)", "t127": "Message", "t128": "Send message <svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 2 11 13\"/><path d=\"M22 2 15 22l-4-9-9-4 20-7z\"/></svg>", "t129": "Phone / WhatsApp", "t130": "Email", "t131": "Location", "t132": " (opens in a new tab)", "tj1": "Magento 2 store for a heavy machinery distributor", "tj2": "Maintenance of a heavy machinery distributor's Magento 2 store: quote forms protected with reCAPTCHA, a landing page for a CASE backhoe campaign and a fix for the product search.", "tj3": "Janssen Maquinaria · via Forma/MoovMediaGroup", "tj4": "E-commerce and landing pages", "tj5": "store", "tj6": "forms", "tj7": "quotes", "tj8": "campaigns", "tj9": "Protected quote forms and campaign landing pages", "tg1": "Languages & frontend", "tg2": "E-commerce & platforms", "tg3": "Integrations & cloud", "tg4": "QA, analytics & teamwork", "tg-api": "REST API", "t133": "Experience"};
-  const EN_ATTR = {"Cerrar menú": "Close menu", "Foto de César Barrios": "Photo of César Barrios", "Abrir menú": "Open menu", "Secciones": "Sections", "Principal": "Main", "En cifras": "In numbers", "Tecnologías principales": "Main technologies", "Proyectos": "Projects", "carrusel": "carousel", "Elegir proyecto": "Choose project", "Proyecto anterior": "Previous project", "Proyecto siguiente": "Next project", "Pie de página": "Footer", "LinkedIn (se abre en una pestaña nueva)": "LinkedIn (opens in a new tab)", "WhatsApp (se abre en una pestaña nueva)": "WhatsApp (opens in a new tab)", "Tu nombre": "Your name", "Teléfono / WhatsApp": "Phone / WhatsApp", "Correo": "Email", "Asunto": "Subject", "Mensaje": "Message", "Portada de la tienda Santa Rita Online (captura de 2026)": "Santa Rita Online store home page (2026 screenshot)", "Portada de MG Motor Chile (captura de 2026)": "MG Motor Chile home page (2026 screenshot)", "Portada de Imega, del grupo Ventus (captura de 2026)": "Home page of Imega, part of the Ventus group (2026 screenshot)", "Portada de Avanxa (captura de 2026)": "Avanxa home page (2026 screenshot)", "Flujo: WooCommerce, SAP · SOAP, Merchant Center": "Flow: WooCommerce, SAP · SOAP, Merchant Center", "Flujo: Formulario, Salesforce, Fichas en S3": "Flow: Form, Salesforce, Spec sheets on S3", "Flujo: Formulario, reCAPTCHA · puntaje, Envío o bloqueo": "Flow: Form, reCAPTCHA · score, Send or block", "Flujo: WooCommerce, Open edX, Certificado": "Flow: WooCommerce, Open edX, Certificate", "Flujo: Magento 2, Observer, MySQL, Cron": "Flow: Magento 2, Observer, MySQL, Cron", "Flujo: Proveedores, Playwright, Python, MySQL": "Flow: Suppliers, Playwright, Python, MySQL", "Flujo: Catálogo, Python, 12 tiendas": "Flow: Catalog, Python, 12 stores", "Flujo: Magento 2, reCAPTCHA v3, MySQL, Landing": "Flow: Magento 2, reCAPTCHA v3, MySQL, Landing"};
+  const EN = {"skip": "Skip to content", "pal": "Switch palette", "t0": "Get in touch", "t1": "I enjoy connecting with people and building interesting projects. Whether it's an initiative from scratch, a tough technical challenge or finding a solution. If you have an idea or a site that needs help, write to me.", "t2": "Phone / WhatsApp", "t3": "Email", "t4": "Location", "t5": "Social", "t6": "About me", "t7": "Experience", "t8": "Services", "t9": "Projects", "t10": "Contact", "t11": "About me", "t12": "Hi, I'm César", "t13": "<span class=\"green\">Full-Stack</span> Developer<br>WordPress &amp; Magento", "t14": "<span class=\"w\">Specialized in </span><span class=\"h\">WordPress</span><span class=\"w\">, </span><span class=\"h\">WooCommerce</span><span class=\"w\">, </span><span class=\"h\">Magento 2</span><span class=\"w\">, </span><span class=\"h\">PHP/Laravel</span><span class=\"w\"> and </span><span class=\"h\">Python</span><span class=\"w\">. Over 6 years building stores, integrations and automations for 30+ companies in Chile, Costa Rica and the USA.</span>", "t15": "...and more", "t16": "View my resume<span class=\"sr\"> (PDF, opens in a new tab)</span><svg aria-hidden=\"true\" focusable=\"false\"><use href=\"icons.svg#i-arrow\"/></svg>", "t21": "Services", "t22": "Tailor-made solutions <span class=\"soft\">for your <br>store and website</span>", "t23": "WordPress and WooCommerce", "t24": "Enterprise integrations", "t25": "Data automation", "t26": "Security and performance", "t27": "Maintenance and support", "t28": "I build custom plugins, adjust the checkout and connect the store to <span>shipping companies</span> and <span>payment providers</span>. I also build campaign <span>landing pages</span> and automate product uploads.", "t29": "I build <span>custom modules</span> and adapt the checkout, the admin panel and the store templates. I also set up <span>scheduled tasks</span>, like updating products or sending emails.", "t30": "I connect your site to the systems your company already uses, like your <span>ERP</span>, <span>CRM</span> or invoicing, so orders, customers and stock update <span>without copying data by hand</span>.", "t31": "I write <span>Python</span> scripts that collect information from other sites, like prices or supplier catalogs, and clean it up to <span>load into your store</span>.", "t32": "I clean up sites infected with <span>malware</span>, protect forms from spam and check plugins for security flaws. I also fix errors that make a site <span>slow or hard to use</span>.", "t33": "I maintain sites on WordPress, Magento, Shopify and other platforms: I update them, <span>prevent failures</span> and fix issues. I also set up <span>Google Analytics</span> to track visits and sales.", "t34": "Have a <span class=\"w\">new project</span> or a site that needs help?<br>Tell me your idea. <a href=\"#contacto\">Get in touch!</a>", "t35": "Projects", "t36": "Some of my projects", "t37": "Use the left and right arrow keys to switch projects.", "t38": "Project details", "t39": "Company", "t40": "Type", "t41": "Technologies", "t42": "Period", "t43": "Wine e-commerce integrated with SAP", "t44": "Customer portal for a car-financing company", "t45": "Leads and spec sheets for a car brand", "t46": "Web security and bot protection", "t47": "Online course platform", "t48": "Custom Magento 2 modules", "t49": "Supplier and competitor scraping", "t50": "Automatic updates across 12 stores", "t51": "A winery's online store connected to SAP: orders, customers and stock sync automatically. I added referral-program coupons and campaign landing pages, and cut JavaScript errors by 99%.", "t52": "A portal where customers of a car-financing company check their loans, payments and history and download PDF receipts, with data pulled straight from the core banking system. I also synced their spare-parts catalog.", "t53": "A quote form that sends every lead to Salesforce, a manager for PDF spec sheets and lead reports for the sales team. I supported the launch of the new site in Chile and Argentina.", "t54": "Bot protection for forms with reCAPTCHA Enterprise, fixes for 14 vulnerabilities found in a security audit of a B2B portal, and recovery of a site after its server was hacked.", "t55": "An Open edX course platform connected to a WooCommerce store: buying a course enrolls the student automatically. Plus diplomas and certificates, per-institution coupons and per-course surveys.", "t56": "Custom modules for a US medical supply store: checkout changes, automated customer emails, admin panel tools and scheduled jobs. I also improved performance and accessibility.", "t57": "Scripts that collect prices and catalogs from suppliers and competitors and turn them into a consistent format, ready to use. I migrated the project from Selenium to Playwright.", "t58": "Automated jobs that keep products up to date across the company's 12 online stores, plus internal web tools to manage them.", "t59": "Viña Santa Rita · via Forma/MoovMediaGroup", "t60": "E-commerce and ERP integration", "t61": "AgeCapital and Veinsa (Costa Rica) · via Forma/MoovMediaGroup", "t62": "Financial integration", "t63": "PHP · MySQL · REST APIs · Quickbase · Azure", "t64": "MG Motor Chile and Argentina · via Forma/MoovMediaGroup", "t65": "Corporate website and CRM", "t66": "Sinergia and Ventus · via Forma/MoovMediaGroup", "t67": "Web security", "t68": "Avanxa · via Forma/MoovMediaGroup", "t69": "E-learning and e-commerce", "t70": "SBmedical (Miami, USA)", "t71": "Data automation", "t72": "Backend and automation", "t73": "Form", "t74": "Spec sheets on S3", "t75": "reCAPTCHA · score", "t76": "Send or block", "t77": "Certificate", "t78": "Suppliers", "t79": "Catalog", "t80": "12 stores", "t81": "orders", "t82": "hourly", "t83": "websites", "t84": "extraction", "t85": "normalizes", "t86": "catalog", "t87": "single source", "t88": "scheduled jobs", "t89": "updated", "t90": "Custom module on the checkout flow", "t91": "Per-store changes, sent via API", "t92": "Migrated from <span class=\"was\"><svg aria-hidden=\"true\" focusable=\"false\" style=\"color:#43b02a\"><use href=\"icons.svg#b-selenium\"/></svg>Selenium</span> to Playwright", "t93": "Where I've worked", "t94": "Since 2020 I've worked remotely with teams in other countries.", "t95": "View my resume<span class=\"sr\"> (PDF, opens in a new tab)</span> <svg aria-hidden=\"true\" focusable=\"false\"><use href=\"icons.svg#i-arrow\"/></svg>", "t96": "<svg aria-hidden=\"true\" focusable=\"false\"><use href=\"icons.svg#i-cap\"/></svg>Skills and education", "t97": "<svg aria-hidden=\"true\" focusable=\"false\"><use href=\"icons.svg#i-user\"/></svg>Experience", "t102": "Systems Engineer · Universidad de Los Andes", "t103": "Languages", "t104": "Tools", "t105": "Full-Stack Developer at Forma, a digital agency of MoovMediaGroup (Chile)", "t106": "Magento 2 and Python Backend Developer at SBmedical (Miami)", "t107": "QA Tester at ABC Hosting (Poland)", "t113": "I build and support websites and online stores for 30+ clients in retail, wine, automotive, financing, education, real estate and energy, and connect them to systems like SAP, Salesforce, Abanks, Quickbase, PlanOK, Mobysuite and Zoho.", "t114": "Since 2023 I have been the team's go-to person for technical questions: I assign tickets, estimate requests with account managers, help new developers get started and take over when the team lead is out.", "t115": "I cleaned up sites infected with malware, ran security audits and protected forms from bots with reCAPTCHA Enterprise. On two WooCommerce stores I got rid of almost all JavaScript errors.", "t116": "Custom Magento 2 modules: checkout, transactional emails, admin tables, events and cronjobs, with performance, UX and accessibility improvements.", "t117": "Automatic product updates across the company's 12 stores and supplier and competitor scraping, including a migration from Selenium to Playwright.", "t118": "Manual testing of websites and desktop applications, technical support for users and fixes for HTML/CSS and content issues.", "t119": "Native Spanish · Proficient English — C2 (72/100) (<a href=\"https://cert.efset.org/MCwwjN\" target=\"_blank\" rel=\"noopener\">EF SET 2023 certificate<span class=\"sr\"> (opens in a new tab)</span></a>, CEVAM 2019).", "t120": "2022 - Present", "t121": "QA · HTML · CSS · Support", "t122": "Contact me", "t123": "Your name", "t124": "Phone or WhatsApp (optional)", "t125": "Email", "t126": "Subject (optional)", "t127": "Message", "t128": "Send message <svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 2 11 13\"/><path d=\"M22 2 15 22l-4-9-9-4 20-7z\"/></svg>", "t129": "Phone / WhatsApp", "t130": "Email", "t131": "Location", "t132": " (opens in a new tab)", "tj1": "Magento 2 store for a heavy machinery distributor", "tj2": "Maintenance of a heavy machinery distributor's Magento 2 store: quote forms protected with reCAPTCHA, a landing page for a CASE backhoe campaign and a fix for the product search.", "tj3": "Janssen Maquinaria · via Forma/MoovMediaGroup", "tj4": "E-commerce and landing pages", "tj5": "store", "tj6": "forms", "tj7": "quotes", "tj8": "campaigns", "tj9": "Protected quote forms and campaign landing pages", "tg1": "Languages & frontend", "tg2": "E-commerce & platforms", "tg3": "Integrations & cloud", "tg4": "QA, analytics & teamwork", "tg-api": "REST API", "t133": "Experience"};
+  const EN_ATTR = {"Cerrar menú": "Close menu", "Foto de César Barrios": "Photo of César Barrios", "Abrir menú": "Open menu", "Secciones": "Sections", "Principal": "Main", "Tecnologías principales": "Main technologies", "Proyectos": "Projects", "carrusel": "carousel", "Elegir proyecto": "Choose project", "Proyecto anterior": "Previous project", "Proyecto siguiente": "Next project", "Pie de página": "Footer", "LinkedIn (se abre en una pestaña nueva)": "LinkedIn (opens in a new tab)", "GitHub (se abre en una pestaña nueva)": "GitHub (opens in a new tab)", "WhatsApp (se abre en una pestaña nueva)": "WhatsApp (opens in a new tab)", "Tu nombre": "Your name", "Teléfono / WhatsApp": "Phone / WhatsApp", "Correo": "Email", "Asunto": "Subject", "Mensaje": "Message", "Portada de la tienda Santa Rita Online (captura de 2026)": "Santa Rita Online store home page (2026 screenshot)", "Portada de MG Motor Chile (captura de 2026)": "MG Motor Chile home page (2026 screenshot)", "Portada de Imega, del grupo Ventus (captura de 2026)": "Home page of Imega, part of the Ventus group (2026 screenshot)", "Portada de Avanxa (captura de 2026)": "Avanxa home page (2026 screenshot)", "Flujo: WooCommerce, SAP · SOAP, Merchant Center": "Flow: WooCommerce, SAP · SOAP, Merchant Center", "Flujo: Formulario, Salesforce, Fichas en S3": "Flow: Form, Salesforce, Spec sheets on S3", "Flujo: Formulario, reCAPTCHA · puntaje, Envío o bloqueo": "Flow: Form, reCAPTCHA · score, Send or block", "Flujo: WooCommerce, Open edX, Certificado": "Flow: WooCommerce, Open edX, Certificate", "Flujo: Magento 2, Observer, MySQL, Cron": "Flow: Magento 2, Observer, MySQL, Cron", "Flujo: Proveedores, Playwright, Python, MySQL": "Flow: Suppliers, Playwright, Python, MySQL", "Flujo: Catálogo, Python, 12 tiendas": "Flow: Catalog, Python, 12 stores", "Flujo: Magento 2, reCAPTCHA v3, MySQL, Landing": "Flow: Magento 2, reCAPTCHA v3, MySQL, Landing"};
   const META = { es: [document.title, document.querySelector('meta[name="description"]').content],
     en: ['César Barrios · Full-Stack Developer', 'César Barrios, full-stack developer based in Venezuela: WordPress/WooCommerce, Magento 2, PHP/Laravel, SAP and Salesforce integrations, web security and Python automation. Open to remote work.'] };
   const langBtn = document.getElementById('langBtn');
@@ -1333,7 +1375,6 @@ Recibo::<span class="k">pdf</span>(<span class="f">$pagos</span>)-&gt;<span clas
     }));
     document.title = META[l][0]; document.querySelector('meta[name="description"]').content = META[l][1];
     document.querySelectorAll('.dl-cv, .cv-btn').forEach(a => a.setAttribute('href', l === 'en' ? 'cv/CV_CesarBarrios_EN.pdf' : 'cv/CV_CesarBarrios_ES.pdf'));
-    greet.dataset.text = t('Hola, soy César', "Hi, I'm César"); if (greet.textContent) greet.textContent = greet.dataset.text;
     themeLabel(); palLabel(); relabel(); refreshFormText();
     langBtn.querySelectorAll('button').forEach(s => { const on = s.dataset.l === l; s.classList.toggle('on', on); s.setAttribute('aria-pressed', String(on)); });
     langBtn.setAttribute('aria-label', t('Idioma', 'Language'));
@@ -1342,14 +1383,6 @@ Recibo::<span class="k">pdf</span>(<span class="f">$pagos</span>)-&gt;<span clas
   langBtn.querySelectorAll('button').forEach(s => s.addEventListener('click', () => { if (s.dataset.l !== lang) setLang(s.dataset.l); }));
   const qLang = new URLSearchParams(location.search).get('lang');
   setLang(qLang === 'en' ? 'en' : 'es');
-
-  // Borde que gira: solo se anima cuando la caja está a la vista y después de la carga,
-  // para no competir con el primer pintado ni repintar cajas que no se ven
-  const startSpin = () => {
-    const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('spin', e.isIntersecting)));
-    document.querySelectorAll('.box-linear-animation').forEach(b => io.observe(b));
-  };
-  if (document.readyState === 'complete') startSpin(); else addEventListener('load', startSpin, { once: true });
 </script>
 </body>
 </html>
